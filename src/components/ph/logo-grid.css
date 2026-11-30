@@ -47,6 +47,11 @@
   transition: opacity 0.2s ease;
 }
 
+.dark .ph-logo-grid__img--monochrome,
+[data-tone="dark"] .ph-logo-grid__img--monochrome {
+  filter: brightness(0) invert(1);
+}
+
 .ph-logo-grid__img--brand-dark,
 .dark .ph-logo-grid__img--brand-light,
 [data-tone="dark"] .ph-logo-grid__img--brand-light {

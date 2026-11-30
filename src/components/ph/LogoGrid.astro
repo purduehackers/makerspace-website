@@ -5,6 +5,8 @@ type Logo = {
   name: string;
   src: string;
   darkSrc?: string;
+  monochrome?: boolean;
+  brandClip?: string;
   href?: string;
   /** Size normalized around a 48px base. Omit for a plain 0.75em-tall logo. */
   width?: number;
@@ -37,7 +39,23 @@ const { logos, tone, class: className } = Astro.props;
           style={`${size}${l.transform ? ` transform: ${l.transform};` : ""}`}
         >
           <img class="ph-logo-grid__img ph-logo-grid__img--wash" src={l.src} alt={l.name} width={l.width} height={l.height} loading="lazy" decoding="async" />
-          <img class:list={["ph-logo-grid__img ph-logo-grid__img--brand", { "ph-logo-grid__img--brand-light": l.darkSrc }]} src={l.src} alt="" aria-hidden="true" width={l.width} height={l.height} loading="lazy" decoding="async" />
+          <img
+            class:list={[
+              "ph-logo-grid__img ph-logo-grid__img--brand",
+              {
+                "ph-logo-grid__img--brand-light": l.darkSrc,
+                "ph-logo-grid__img--monochrome": l.monochrome,
+              },
+            ]}
+            src={l.src}
+            alt=""
+            aria-hidden="true"
+            width={l.width}
+            height={l.height}
+            loading="lazy"
+            decoding="async"
+            style={l.brandClip ? `clip-path: ${l.brandClip};` : undefined}
+          />
           {l.darkSrc && (
             <img class="ph-logo-grid__img ph-logo-grid__img--brand ph-logo-grid__img--brand-dark" src={l.darkSrc} alt="" aria-hidden="true" width={l.width} height={l.height} loading="lazy" decoding="async" />
           )}
