@@ -1,0 +1,51 @@
+---
+import {
+  HOME_DESCRIPTION,
+  OG_IMAGE_ALT,
+  OG_IMAGE_HEIGHT,
+  OG_IMAGE_PATH,
+  OG_IMAGE_WIDTH,
+  SITE_NAME,
+  SITE_ORIGIN,
+  absoluteUrl,
+  makerspaceJsonLd,
+  serializeJsonLd,
+} from '../lib/seo';
+
+type Props = {
+  title: string;
+  description?: string;
+  path: string;
+  ogDescription?: string;
+};
+
+const {
+  title,
+  description = HOME_DESCRIPTION,
+  path,
+  ogDescription = description,
+} = Astro.props;
+
+const canonical = absoluteUrl(path, Astro.site ?? SITE_ORIGIN);
+const image = absoluteUrl(OG_IMAGE_PATH, Astro.site ?? SITE_ORIGIN);
+const jsonLd = serializeJsonLd(makerspaceJsonLd());
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={ogDescription} />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={SITE_NAME} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={image} />
+<meta property="og:image:width" content={String(OG_IMAGE_WIDTH)} />
+<meta property="og:image:height" content={String(OG_IMAGE_HEIGHT)} />
+<meta property="og:image:alt" content={OG_IMAGE_ALT} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={ogDescription} />
+<meta name="twitter:image" content={image} />
+<meta name="twitter:image:alt" content={OG_IMAGE_ALT} />
+<script is:inline type="application/ld+json" set:html={jsonLd}></script>
