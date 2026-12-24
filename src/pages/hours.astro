@@ -1,14 +1,16 @@
 ---
+import SeoHead from '../components/SeoHead.astro';
 import ShopHours from '../components/ShopHours.astro';
 import Button from '../components/ph/Button.astro';
 import ThemeScript from '../components/ph/ThemeScript.astro';
+import { HOURS_DESCRIPTION, SITE_ORIGIN, absoluteUrl, hoursTitle } from '../lib/seo';
 import { getShopHours } from '../lib/shop-hours';
 import '../styles/site.css';
 
 const schedule = await getShopHours();
-const title = `HIVE Makerspace hours · ${schedule.range}`;
-const description = 'View upcoming staffed hours and entry instructions for the HIVE makerspace in BHEE 280N.';
-const hoursUrl = new URL('/hours/', Astro.site ?? Astro.url).href;
+const title = hoursTitle(schedule.range);
+const description = HOURS_DESCRIPTION;
+const hoursUrl = absoluteUrl('/hours', Astro.site ?? SITE_ORIGIN);
 const times = schedule.status === 'current'
   ? schedule.entries.map(({ day, time }) => ({ day, time: time.replace(/\s*–\s*/g, '–') }))
   : [];
@@ -44,13 +46,7 @@ Astro.response.headers.set('Cache-Control', 'public, max-age=60');
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={previewDescription} />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Purdue Hackers" />
-    <meta property="og:url" content={hoursUrl} />
+    <SeoHead title={title} description={description} path="/hours" ogDescription={previewDescription} />
     <script is:inline id="discord:component-embed" type="application/json" set:html={embedJson}></script>
     <ThemeScript />
   </head>

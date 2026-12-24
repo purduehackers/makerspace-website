@@ -6,9 +6,11 @@ import Link from '../components/ph/Link.astro';
 import LogoGrid from '../components/ph/LogoGrid.astro';
 import Navbar from '../components/ph/Navbar.astro';
 import PhotoDitherFilters from '../components/PhotoDitherFilters.astro';
+import SeoHead from '../components/SeoHead.astro';
 import ShopHours from '../components/ShopHours.astro';
 import ThemeScript from '../components/ph/ThemeScript.astro';
 import ThemeToggle from '../components/ph/ThemeToggle.astro';
+import { HOME_DESCRIPTION, HOME_TITLE } from '../lib/seo';
 import { getShopHours } from '../lib/shop-hours';
 import '../styles/site.css';
 
@@ -46,8 +48,7 @@ const sponsors = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Hours, equipment, and first-visit information for the HIVE makerspace at Purdue." />
-    <title>HIVE Makerspace · Purdue Hackers</title>
+    <SeoHead title={HOME_TITLE} description={HOME_DESCRIPTION} path="/" />
     <ThemeScript />
   </head>
   <body>
