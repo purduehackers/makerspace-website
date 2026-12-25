@@ -533,6 +533,8 @@ button.inventory-image {
 
 .site-footer { border-color: var(--rule); }
 
+.site-footer p { margin: 0 0 0.35rem; }
+
 @media (max-width: 47.99rem) {
   .masthead .ph-navbar__bar { min-height: 3.75rem; }
   .masthead .ph-navbar__menu-link { font-size: clamp(2rem, 8vw, 3rem); }
