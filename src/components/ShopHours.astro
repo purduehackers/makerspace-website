@@ -30,7 +30,7 @@ const { schedule, entryHref = '#visit' } = Astro.props;
             <th scope="row">{date}</th>
             <td>
               <span>{time}</span>
-              {title && title !== 'HIVE Makerspace' && <small>{title}</small>}
+              {title && title !== 'HIVE Makerspace' && title !== 'The Makerspace' && <small>{title}</small>}
               {location && <small>{location}</small>}
               {description && <small class="calendar-description">{description}</small>}
             </td>
@@ -41,8 +41,8 @@ const { schedule, entryHref = '#visit' } = Astro.props;
   ) : schedule.status !== 'unavailable' && <p class="calendar-status">No staffed hours are listed for these dates.</p>}
   <div class="hack-night">
     <a href="https://events.purduehackers.com/">
-      <span>Hack Night</span>
-      <span>See events</span>
+      <span>Friday Hack Night</span>
+      <span>8 PM in the HIVE</span>
       <Icon name="external-link" />
     </a>
   </div>

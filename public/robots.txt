@@ -1,4 +1,4 @@
-# HIVE Makerspace
+# The Makerspace
 # Allow standard search crawlers and AI/search assistants.
 
 User-agent: *

@@ -22,7 +22,7 @@ const discordEmbed = {
     type: 17,
     accent_color: 0xfcd202,
     components: [
-      { type: 10, content: `### HIVE Makerspace hours\n${schedule.range} · Eastern time` },
+      { type: 10, content: `### The Makerspace hours\n${schedule.range} · Eastern time` },
       {
         type: 10,
         content: showHours
@@ -52,7 +52,7 @@ Astro.response.headers.set('Cache-Control', 'public, max-age=60');
   </head>
   <body>
     <main class="hours-share shell">
-      <h1 class="ph-headline section-title">HIVE makerspace</h1>
+      <h1 class="ph-headline section-title">The Makerspace</h1>
       <ShopHours schedule={schedule} entryHref="/#visit" />
       <Button href="/#hours" variant="outline" icon="arrow-left">Back to the makerspace</Button>
     </main>
