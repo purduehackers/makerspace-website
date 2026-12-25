@@ -5,6 +5,7 @@ import Link from "./Link.astro";
 type FooterLink = {
   label: string;
   href: string;
+  preserveCase?: boolean;
 };
 
 type Props = {
@@ -25,7 +26,7 @@ const { links = [], class: className } = Astro.props;
       links.length > 0 && (
         <nav class="flex flex-wrap gap-x-5 gap-y-2 font-mono text-[13px] uppercase">
           {links.map((l) => (
-            <Link href={l.href}>{l.label}</Link>
+            <Link href={l.href} class={l.preserveCase ? "normal-case" : undefined}>{l.label}</Link>
           ))}
         </nav>
       )
