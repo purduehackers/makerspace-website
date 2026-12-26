@@ -1,0 +1,63 @@
+---
+import ShopGuide from '../components/ShopGuide.astro';
+import Link from '../components/ph/Link.astro';
+import { equipment } from '../data/equipment';
+import { DISCORD_URL } from '../lib/seo';
+
+export const prerender = true;
+const printing = equipment.find(section => section.id === 'printing')!;
+const printers = printing.groups.find(group => group.layout === 'gallery')!.items;
+const filament = printing.groups.find(group => group.title === 'Filament')!;
+---
+<ShopGuide
+  path="/3d-printing"
+  heading="3D printing at Purdue"
+  title="3D printing at Purdue | The Makerspace by Purdue Hackers"
+  description="Compare printers and build volumes, check filament options and open PrintHive. Purdue students of any major can use The Makerspace in BHEE 280N."
+>
+  <p>
+    Need to print an enclosure, a bracket or the next version of a part?
+    Purdue Hackers runs two 3D printers in The Makerspace inside the HIVE.
+    Start with the outside dimensions of your part in millimeters.
+  </p>
+  <h2>Which printer fits my part?</h2>
+  <p>
+    Compare all three dimensions in the orientation you plan to print.
+    On the H2D Pro, use the limit for your nozzle setup. For example, a part
+    310 mm wide fits the single-nozzle width but exceeds the dual-nozzle width.
+    Leave room for any brim or supports.
+  </p>
+  <div class="grid gap-6 sm:grid-cols-2">
+    {printers.map(printer => (
+      <section class="border-t border-current pt-4">
+        <h3 class="font-semibold">{printer.name}</h3>
+        <dl>
+          {printer.specs?.map(({ label, value }) => (
+            <div class="mt-3">
+              <dt class="ph-subheadline text-sm">{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    ))}
+  </div>
+  <h2>What filament can I use?</h2>
+  <ul class="list-disc pl-6">
+    {filament.items.map(item => <li>{item.name}{item.detail && ` (${item.detail})`}</li>)}
+  </ul>
+  <p>{filament.note} Check availability in <Link href={DISCORD_URL}>Discord</Link>
+    before counting on a particular material or color.</p>
+  <h2>How do I submit a print?</h2>
+  <p>
+    Open <Link href={printing.action!.href}>PrintHive</Link> for the print queue.
+    If you’re unsure which printer to choose, share a screenshot, dimensions and
+    material in the makerspace channel. For a case that holds a circuit board,
+    try a small test piece around a connector before printing the full enclosure.
+  </p>
+  <p>
+    Adding a board? Check the <Link href="/electronics">electronics bench</Link>.
+    For help paying for filament or parts, see
+    <Link href="https://grants.purduehackers.com/">Purdue Hackers µgrants</Link>.
+  </p>
+</ShopGuide>

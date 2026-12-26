@@ -88,7 +88,8 @@ test('JSON-LD describes The Makerspace at Purdue ECE and links Purdue Hackers', 
   assert.equal(place?.containedInPlace.name, 'Max W. & Maileen Brown Family Hall');
   assert.equal(makerspace?.url, `${SITE_ORIGIN}/`);
   assert.equal(purdueHackers?.url, PURDUE_HACKERS_URL);
-  assert.deepEqual(purdueHackers?.sameAs, [DISCORD_URL, GRANTS_URL]);
+  assert.deepEqual(purdueHackers?.sameAs, [DISCORD_URL]);
+  assert.equal(purdueHackers?.subjectOf.url, GRANTS_URL);
   assert.equal(makerspace?.parentOrganization['@id'], purdueHackers?.['@id']);
   assert.equal(purdueHackers?.parentOrganization['@id'], afterhours?.['@id']);
   assert.equal(afterhours?.url, AFTERHOURS_URL);
@@ -125,4 +126,14 @@ test('JSON-LD serialization escapes script-breaking characters', () => {
   const serialized = serializeJsonLd({ headline: '</script><p>x' });
   assert.equal(serialized.includes('</script>'), false);
   assert.match(serialized, /\\u003c\/script>/);
+});
+
+test('the home page links every guide and each uses the shared equipment inventory', async () => {
+  const home = await readFile(new URL('../src/pages/index.astro', import.meta.url), 'utf8');
+  for (const path of PUBLIC_PATHS.slice(1)) {
+    assert.ok(home.includes(`href="${path}"`));
+    const page = await readFile(new URL(`../src/pages${path}.astro`, import.meta.url), 'utf8');
+    assert.ok(page.includes(`path="${path}"`));
+    if (path !== '/hours') assert.ok(page.includes('../data/equipment'));
+  }
 });
