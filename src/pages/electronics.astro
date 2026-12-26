@@ -1,0 +1,43 @@
+---
+import ShopGuide from '../components/ShopGuide.astro';
+import Link from '../components/ph/Link.astro';
+import { equipment } from '../data/equipment';
+
+export const prerender = true;
+const bench = equipment.find(section => section.id === 'electronics')!;
+---
+<ShopGuide
+  path="/electronics"
+  heading="Soldering and electronics"
+  title="Where to solder and prototype electronics at Purdue | Purdue Hackers"
+  description="Find soldering irons, crimpers, breadboards and microcontrollers at The Makerspace. Check the bench inventory and how to get into BHEE 280N at Purdue."
+>
+  <p>
+    You can solder a board or prototype a circuit at The Makerspace in
+    Brown Family Hall at Purdue. You don’t need to be an ECE major or join
+    a project team. Bring your own project and check the tools below before
+    you come.
+  </p>
+  <h2>What’s on the bench?</h2>
+  {bench.groups.map(group => (
+    <section class="border-t border-current pt-4">
+      <h3 class="font-semibold">{group.title}</h3>
+      <ul class="mt-2 list-disc pl-6">
+        {group.items.map(item => <li>{item.name}{item.detail && ` (${item.detail})`}</li>)}
+      </ul>
+      {group.note && <p class="mt-2">{group.note}</p>}
+    </section>
+  ))}
+  <h2>What should I bring?</h2>
+  <p>
+    Bring the board or components you’re working with and the schematic
+    or pinout. For a cable, bring the connector, its matching part and the
+    wire you want to use. Check in #makerspace if you need a specific
+    connector, component or tip.
+  </p>
+  <p>
+    Still planning the build? <Link href="https://grants.purduehackers.com/">µgrants</Link>
+    can cover parts like PCBs, microcontrollers and sensors. For the enclosure,
+    compare our <Link href="/3d-printing">3D printers and build volumes</Link>.
+  </p>
+</ShopGuide>

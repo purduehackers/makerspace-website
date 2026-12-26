@@ -1,0 +1,68 @@
+---
+import Link from './ph/Link.astro';
+import Button from './ph/Button.astro';
+import ThemeScript from './ph/ThemeScript.astro';
+import ThemeToggle from './ph/ThemeToggle.astro';
+import SeoHead from './SeoHead.astro';
+import { DISCORD_URL } from '../lib/seo';
+import '../styles/site.css';
+
+interface Props {
+  title: string;
+  heading: string;
+  description: string;
+  path: string;
+}
+
+const { title, heading, description, path } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <SeoHead title={title} description={description} path={path} />
+    <ThemeScript />
+  </head>
+  <body>
+    <main class="shell max-w-3xl pb-16">
+      <nav class="flex items-center justify-between py-6" aria-label="Shop">
+        <Link href="/">The Makerspace</Link>
+        <ThemeToggle class="size-11" />
+      </nav>
+      <h1 class="ph-headline section-title mt-8 mb-6">{heading}</h1>
+      <div class="guide space-y-5 text-lg">
+        <slot />
+        <h2>Getting into the shop</h2>
+        <p>
+          Any Purdue student can use The Makerspace while an organizer is present.
+          The HIVE doors are locked. Check the <Link href="/hours">staffed hours</Link>
+          and ping Neel in <Link href={DISCORD_URL}>Discord</Link> before heading to
+          BHEE 280N inside the HIVE at 465 Northwestern Ave, West Lafayette.
+        </p>
+        <p>
+          Read the <Link href="/#rules">shop rules</Link>. If you want to meet
+          other people building hardware, join us at
+          <Link href="https://events.purduehackers.com/hack-night">Hack Night</Link>.
+          The shop has its own schedule.
+        </p>
+      </div>
+      {path !== '/purdue-makerspaces' && (
+        <p class="mt-6 text-lg"><Link href="/purdue-makerspaces">Compare Purdue makerspaces</Link></p>
+      )}
+      <div class="mt-10 flex flex-wrap gap-4">
+        <Button href="/hours">Check hours</Button>
+        <Button href="/#equipment" variant="outline">All equipment</Button>
+      </div>
+    </main>
+  </body>
+</html>
+
+<style>
+  .guide :global(h2) {
+    margin-top: 2.5rem;
+    font-family: var(--ph-font-pixel);
+    font-size: clamp(1.75rem, 4vw, 2.3rem);
+    line-height: 1.1;
+  }
+</style>

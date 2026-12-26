@@ -1,0 +1,55 @@
+---
+import Button from './ph/Button.astro';
+---
+
+<form id="print-fit" hidden class="border border-current px-4 py-5 sm:p-6">
+  <fieldset>
+    <legend class="mb-3 font-semibold">Check the size of a part</legend>
+    <div class="grid grid-cols-3 gap-3">
+      {['Width', 'Depth', 'Height'].map((axis) => (
+        <label class="min-w-0 text-base">
+          {axis} (mm)
+          <input class="mt-1 block w-full border border-current bg-transparent p-2"
+            type="number" inputmode="decimal" step="any" min="0.001" required />
+        </label>
+      ))}
+    </div>
+  </fieldset>
+  <div class="mt-4 flex flex-wrap items-center gap-2">
+    <Button type="submit">Check fit</Button>
+    <Button type="reset" variant="ghost">Clear</Button>
+  </div>
+  <output class="mt-4 block empty:hidden" aria-live="polite"></output>
+  <p class="mt-3 text-base">
+    This checks the dimensions you entered, in order. Confirm clearance in the
+    slicer, including any supports, brim and space the printer reserves.
+  </p>
+</form>
+
+<script>
+  import { matchingModes } from '../data/equipment';
+
+  const form = document.querySelector<HTMLFormElement>('#print-fit')!;
+  const output = form.querySelector('output')!;
+  const inputs = Array.from(form.querySelectorAll('input'));
+  function clearResult() {
+    output.value = '';
+  }
+  form.addEventListener('input', clearResult);
+  form.addEventListener('reset', clearResult);
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const [width, depth, height] = inputs.map(input => input.valueAsNumber);
+    const matches = matchingModes(width, depth, height);
+    if (matches.length) {
+      output.value = 'Within the listed volume for ' + matches.join(' and ') + '.';
+      return;
+    }
+
+    const rotated = matchingModes(depth, width, height);
+    output.value = rotated.length
+      ? 'Too large in this orientation. Try turning the part 90° on the bed of the ' + rotated.join(' or ') + '.'
+      : 'Too large for either printer in this orientation. Try another face, or split the model into parts.';
+  });
+  form.hidden = false;
+</script>

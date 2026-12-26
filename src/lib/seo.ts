@@ -24,7 +24,7 @@ export const HOME_DESCRIPTION =
 export const HOURS_DESCRIPTION =
   'Staffed hours and entry instructions for The Makerspace in BHEE 280N at Purdue ECE, operated by Purdue Hackers.';
 
-export const PUBLIC_PATHS = ['/', '/hours'] as const;
+export const PUBLIC_PATHS = ['/', '/hours', '/3d-printing', '/electronics', '/purdue-makerspaces'] as const;
 
 export function absoluteUrl(path: string, site: URL | string = SITE_ORIGIN) {
   return new URL(path, site).href;
@@ -112,7 +112,8 @@ export function makerspaceJsonLd() {
         foundingDate: '2013',
         description:
           'Student-run hacker community at Purdue University since 2013, backed by The Afterhours Foundation, Inc., a 501(c)(3) nonprofit. Faculty advisor: Prof. Chris Brinton, Purdue ECE. About half of members are ECE and MechE students. 3,000+ members on Discord, 120+ people building every Friday at Hack Night in the HIVE (BHEE 270/280), and µgrants of up to $1,000 for student hardware and software builds.',
-        sameAs: [DISCORD_URL, GRANTS_URL],
+        sameAs: [DISCORD_URL],
+        subjectOf: { '@type': 'WebPage', url: GRANTS_URL, name: 'Purdue Hackers µgrants' },
         parentOrganization: { '@id': afterhoursId },
         member: {
           '@type': 'OrganizationRole',
