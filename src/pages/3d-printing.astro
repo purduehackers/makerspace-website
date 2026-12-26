@@ -18,7 +18,7 @@ const filament = printing.groups.find(group => group.title === 'Filament')!;
 >
   <p>
     Need to print an enclosure, a bracket or the next version of a part?
-    Purdue Hackers runs two 3D printers in The Makerspace inside the HIVE.
+    These are the printer models listed by The Makerspace inside Purdue HIVE.
     Start with the outside dimensions of your part in millimeters.
   </p>
   <h2>Which printer fits my part?</h2>
@@ -52,7 +52,10 @@ const filament = printing.groups.find(group => group.title === 'Filament')!;
     before counting on a particular material or color.</p>
   <h2>How do I submit a print?</h2>
   <p>
-    Open <Link href={printing.action!.href}>PrintHive</Link> for the print queue.
+    Export your part as an STL file. Read the
+    <Link href="https://print.purduehackers.com/guide">PrintHive submission guide</Link>
+    for file limits and settings, then open the
+    <Link href={printing.action!.href}>print queue</Link>.
     If you’re unsure which printer to choose, share a screenshot, dimensions and
     material in the makerspace channel. For a case that holds a circuit board,
     try a small test piece around a connector before printing the full enclosure.
