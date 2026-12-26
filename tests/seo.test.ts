@@ -1,3 +1,4 @@
+import { matchingModes } from '../src/data/equipment.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -135,5 +136,25 @@ test('the home page links every guide and each uses the shared equipment invento
     const page = await readFile(new URL(`../src/pages${path}.astro`, import.meta.url), 'utf8');
     assert.ok(page.includes(`path="${path}"`));
     if (path !== '/hours') assert.ok(page.includes('../data/equipment'));
+  }
+});
+
+test('print fit uses the reachable volume per nozzle in the given orientation', () => {
+  assert.equal(matchingModes(250, 220, 270).length, 3);
+  assert.equal(matchingModes(250, 221, 270).length, 2);
+  assert.equal(matchingModes(300, 320, 325).length, 2);
+  assert.deepEqual(matchingModes(310, 200, 100), ['Bambu Lab H2D Pro (single nozzle)']);
+  assert.deepEqual(matchingModes(325, 320, 325), ['Bambu Lab H2D Pro (single nozzle)']);
+  assert.deepEqual(matchingModes(320, 325, 325), []);
+  for (const width of [326, 350, 0, -1, NaN, Infinity]) {
+    assert.deepEqual(matchingModes(width, 100, 100), []);
+  }
+});
+
+test('the comparison points to primary sources and our bench and printer guides', async () => {
+  const page = await readFile(new URL('../src/pages/purdue-makerspaces.astro', import.meta.url), 'utf8');
+  for (const link of ['/electronics', '/3d-printing', 'www.purdue.edu/bidc/get-started/',
+    'lib.purdue.edu/knowledgelab/', 'guides.lib.purdue.edu/3dprinting/Home']) {
+    assert.ok(page.includes(link));
   }
 });

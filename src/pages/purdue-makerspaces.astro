@@ -1,0 +1,136 @@
+---
+import ShopGuide from '../components/ShopGuide.astro';
+import Link from '../components/ph/Link.astro';
+import { equipment } from '../data/equipment';
+
+export const prerender = true;
+const printers = equipment.find(section => section.id === 'printing')!
+  .groups.find(group => group.layout === 'gallery')!.items;
+---
+
+<ShopGuide
+  path="/purdue-makerspaces"
+  title="Purdue makerspaces compared | Purdue Hackers, Bechtel & WALC"
+  heading="Purdue makerspaces compared"
+  description="Where can you solder, 3D print, machine a part or make stickers at Purdue? Compare The Makerspace, Bechtel and two options in WALC by job and first visit."
+>
+  <p>
+    At Purdue in West Lafayette, start at <Link href="/">The Makerspace</Link> in
+    BHEE 280N for a personal electronics project. Try Bechtel for a metal part
+    or a woodworking project. If you already have a 3D model and just want
+    to pick up the print, you can submit it online through Purdue Libraries.
+  </p>
+
+  <table>
+    <caption>What are you making?</caption>
+    <thead>
+      <tr><th scope="col">I need to…</th><th scope="col">Start here</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Solder a board or fix a cable</th>
+        <td><Link href="/electronics">The Makerspace electronics bench</Link> · BHEE 280N</td>
+      </tr>
+      <tr>
+        <th scope="row">Fit a case around a circuit board</th>
+        <td><Link href="/3d-printing">Check your dimensions</Link> against our printers</td>
+      </tr>
+      <tr>
+        <th scope="row">Work with wood or metal</th>
+        <td><Link href="#bechtel">Bechtel Innovation Design Center</Link> · peer mentor consultation</td>
+      </tr>
+      <tr>
+        <th scope="row">Send a file and pick up a print</th>
+        <td><Link href="#walc">Library of Engineering and Science</Link> · WALC, second floor</td>
+      </tr>
+      <tr>
+        <th scope="row">Print stickers or sew a pouch</th>
+        <td><Link href="#knowledge-lab">Knowledge Lab</Link> · WALC 3007</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 id="bechtel">The Makerspace vs. Bechtel</h2>
+  <p>
+    <strong>Can I work on a personal project if I’m outside engineering?</strong>
+    Yes. Both shops welcome Purdue students across majors. The difference is
+    how you get started and what you can do once you’re there.
+  </p>
+  <p>
+    <strong>At Purdue Hackers</strong>, check <Link href="/hours">who’s in the shop</Link>
+    and arrange entry before you leave. There’s no application. Bring your
+    project, a sketch and the parts you need to fit together. If you’re wiring
+    up a prototype, you can go from a breadboard to a soldered connection
+    and submit a case to the print queue in the same room.
+  </p>
+  <figure>
+    <img src="/assets/hive-hero.webp" width="1600" height="759" loading="lazy"
+      alt="A workbench along the left wall and enclosed 3D printers on the right in BHEE 280N" />
+    <figcaption class="mt-2 text-base">Inside The Makerspace, in Purdue HIVE in Brown Family Hall.</figcaption>
+  </figure>
+  <p>
+    <strong>At <Link href="https://www.purdue.edu/bidc/">Bechtel</Link></strong>,
+    the center is free for Purdue students to use. Its
+    <Link href="https://www.purdue.edu/bidc/resources/">labs</Link> cover
+    woodworking, metalworking, electronics, fabrics, composites and more.
+    Take the <Link href="https://www.purdue.edu/bidc/get-started/">membership agreement quiz</Link>,
+    then talk through your project and materials with a peer mentor. You
+    schedule equipment time during that consultation. If you’re learning
+    a process for the first time, check Bechtel’s
+    <Link href="https://www.purdue.edu/bidc/workshops/">workshops</Link>.
+  </p>
+
+  <h2 id="walc">Where can I 3D print at Purdue?</h2>
+  <p>
+    If you’re iterating on a part, check the
+    <Link href="/3d-printing">build volumes and print queue</Link> for
+    our {printers.map(printer => printer.name).join(' and ')}.
+    A useful first print is just the wall of the case with the USB cutout.
+    Plug in the cable you plan to use. The connector can fit the opening
+    while the plastic around the plug still hits the wall.
+  </p>
+  <p>
+    If your file is ready, use the
+    <Link href="https://guides.lib.purdue.edu/3dprinting/Home">library’s 3D printing service</Link>.
+    Check its current limits and closures, submit the file online and wait
+    for the pickup email before visiting the second-floor desk in WALC.
+    The library also lists
+    <Link href="https://guides.lib.purdue.edu/3dprinting/otherprinters">other campus printers</Link>
+    if you need a different process.
+  </p>
+
+  <h2 id="knowledge-lab">What’s upstairs in WALC?</h2>
+  <p>
+    For a sheet of club stickers, a fabric prototype or a run of buttons, go to
+    the <Link href="https://lib.purdue.edu/knowledgelab/">Knowledge Lab</Link> in
+    WALC 3007. Sticker jobs require a reservation and file review. Check the
+    <Link href="https://guides.lib.purdue.edu/klabsewing">sewing area guide</Link>
+    before bringing fabric.
+  </p>
+</ShopGuide>
+
+<style>
+  table {
+    width: 100%;
+    table-layout: fixed;
+    text-align: left;
+    font-size: clamp(1rem, 2.5vw, 1.125rem);
+  }
+  caption {
+    margin-bottom: 1rem;
+    text-align: left;
+    font-family: var(--ph-font-pixel);
+    font-size: clamp(1.75rem, 4vw, 2.3rem);
+  }
+  th, td {
+    padding-block: 0.8rem;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+    border-bottom: 1px solid currentColor;
+  }
+  th:first-child {
+    width: 43%;
+    padding-right: 1rem;
+  }
+  tbody th { font-weight: 500; }
+</style>

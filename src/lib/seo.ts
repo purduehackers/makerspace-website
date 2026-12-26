@@ -24,7 +24,7 @@ export const HOME_DESCRIPTION =
 export const HOURS_DESCRIPTION =
   'Staffed hours and entry instructions for The Makerspace in BHEE 280N at Purdue ECE, operated by Purdue Hackers.';
 
-export const PUBLIC_PATHS = ['/', '/hours', '/3d-printing', '/electronics'] as const;
+export const PUBLIC_PATHS = ['/', '/hours', '/3d-printing', '/electronics', '/purdue-makerspaces'] as const;
 
 export function absoluteUrl(path: string, site: URL | string = SITE_ORIGIN) {
   return new URL(path, site).href;

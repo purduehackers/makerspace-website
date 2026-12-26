@@ -47,6 +47,9 @@ const { title, heading, description, path } = Astro.props;
           The shop has its own schedule.
         </p>
       </div>
+      {path !== '/purdue-makerspaces' && (
+        <p class="mt-6 text-lg"><Link href="/purdue-makerspaces">Compare Purdue makerspaces</Link></p>
+      )}
       <div class="mt-10 flex flex-wrap gap-4">
         <Button href="/hours">Check hours</Button>
         <Button href="/#equipment" variant="outline">All equipment</Button>
