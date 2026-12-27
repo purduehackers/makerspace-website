@@ -88,7 +88,8 @@ test('JSON-LD describes The Makerspace at Purdue ECE and links Purdue Hackers', 
   assert.equal(place?.containedInPlace.name, 'Max W. & Maileen Brown Family Hall');
   assert.equal(makerspace?.url, `${SITE_ORIGIN}/`);
   assert.equal(purdueHackers?.url, PURDUE_HACKERS_URL);
-  assert.deepEqual(purdueHackers?.sameAs, [DISCORD_URL, GRANTS_URL]);
+  assert.deepEqual(purdueHackers?.sameAs, [DISCORD_URL]);
+  assert.equal(purdueHackers?.subjectOf.url, GRANTS_URL);
   assert.equal(makerspace?.parentOrganization['@id'], purdueHackers?.['@id']);
   assert.equal(purdueHackers?.parentOrganization['@id'], afterhours?.['@id']);
   assert.equal(afterhours?.url, AFTERHOURS_URL);
@@ -97,7 +98,7 @@ test('JSON-LD describes The Makerspace at Purdue ECE and links Purdue Hackers', 
   assert.equal(purdueHackers?.member.roleName, 'Faculty advisor');
   assert.equal(purdueHackers?.member.member['@id'], brinton?.['@id']);
   assert.match(purdueHackers?.description ?? '', /About half of members are ECE and MechE students/);
-  assert.equal(JSON.stringify(jsonLd).includes('HIVE Makerspace'), false);
+  assert.doesNotMatch(JSON.stringify(jsonLd), /\bHIVE\b/i);
 });
 
 test('homepage copy includes ECE advisor and membership facts', async () => {
