@@ -1,44 +1,202 @@
 ---
-import PrintFit from '../components/PrintFit.astro';
 import ShopGuide from '../components/ShopGuide.astro';
 import { equipment } from '../data/equipment';
 
 export const prerender = true;
-const printShop = equipment.find((s) => s.id === 'printing')!;
-const materials = printShop.groups.find((g) => g.title === 'Filament')!.items;
+const shop = equipment.find((section) => section.id === 'printing')!;
+const printers = shop.groups.find((group) => group.layout === 'gallery')!.items;
+const cases = {
+  src: '/assets/alarm-cases.webp',
+  width: 1260,
+  height: 1680,
+  alt: 'Four prints of a bright yellow, sun-shaped alarm clock case laid out on a table.',
+};
 ---
 
 <ShopGuide
   path="/3d-printing"
-  title="3D printing at Purdue | Will it fit? · Purdue Hackers"
-  description="Measure an STL in your browser or type in the dimensions. See which Purdue Hackers 3D printer fits your part and how to send it to PrintHive."
+  title="3D printing at Purdue | Purdue Hackers"
+  description="Send Purdue Hackers an STL for your personal project. We print in BHEE 280N on a Bambu Lab H2D Pro and a Prusa CORE One. Open to every Purdue student."
+  photo={cases}
 >
-  <PrintFit />
-  <section class="send">
-    <h2>Ready to print?</h2>
-    <p>
-      Export your part as an STL in millimeters. <a href="https://print.purduehackers.com/submit"
-        >Sign in to PrintHive</a
-      >, upload it, check the orientation and choose a printer. Follow the confirmation step to put it
-      in the queue.
-    </p>
-    <p>
-      We stock {materials[0].name}. For {materials[1].name} or a specific color, check availability in <a href="https://discord.gg/5paFjKzdPE">#makerspace</a> before you come in.
-    </p>
-    <p>
-      Find us in BHEE 280N. Any Purdue student can use it while an organizer’s here. <a
-        href="/hours">Check the hours</a
-      > and <a href="/#visit">arrange entry</a> before you come over.
-    </p>
-  </section>
+  <article class="printing">
+    <div class="print-intro">
+      <h1>3D printing<br />at Purdue</h1>
+      <img class="cases" {...cases} fetchpriority="high" />
+      <div class="instructions">
+        <p>
+          Any Purdue student can print a personal project with us. Our printers live in <a
+            href="/#visit">BHEE 280N</a
+          >.
+        </p>
+        <p>
+          Export your model as an STL in millimeters. Sign in with your Purdue Hackers ID, upload
+          the file, pick a printer and confirm your print.
+        </p>
+        <p class="submit">
+          <a href="https://print.purduehackers.com/submit">Send us your STL ↗</a>
+        </p>
+        <div class="specs">
+          {
+            printers.map((printer) => {
+              const single = printer.specs?.find((spec) => spec.label === 'Single nozzle');
+              const volume = single ?? printer.specs?.find((spec) => spec.label === 'Build volume');
+              return (
+                <p>
+                  <strong>{printer.name}</strong>
+                  {volume && (
+                    <span>
+                      {volume.value}
+                      {single && ' (single nozzle)'}
+                    </span>
+                  )}
+                </p>
+              );
+            })
+          }
+        </div>
+        <p class="filament">
+          We stock PLA. For PETG or a specific color, ask us in
+          <a href="https://discord.gg/5paFjKzdPE">#makerspace</a>.
+        </p>
+      </div>
+    </div>
+    <figure class="clock">
+      <img
+        src="/assets/alarm-soldering.webp"
+        width="310"
+        height="552"
+        alt="Taylor soldering wires for the clock with the yellow case on the table."
+        loading="lazy"
+      />
+      <img
+        src="/assets/alarm-clock.webp"
+        width="960"
+        height="1280"
+        alt="The assembled yellow alarm clock with a button in the center of the sun."
+        loading="lazy"
+      />
+      <figcaption>
+        <p>
+          Nathaniel Kemme Nash wanted to wake up without reaching for his phone. So he made a <a
+            href="https://blog.purduehackers.com/posts/i-reinvented-the-wheel"
+            >Bluetooth alarm clock shaped like the sun</a
+          >.
+        </p>
+        <p>
+          The yellow parts above are four iterations of the case. The lid twists off so he can get
+          to the electronics inside. This was his first hardware project!
+        </p>
+      </figcaption>
+    </figure>
+  </article>
 </ShopGuide>
+
 <style>
-  .send {
-    margin: 0 auto;
-    padding: clamp(3rem, 10svh, 8rem) var(--inset);
-    max-width: 48rem;
+  .printing {
+    width: min(88vw, 91rem);
+    margin-inline: auto;
+    padding-block: clamp(7rem, 9vw, 10rem) clamp(3rem, 7vw, 8rem);
   }
-  .send p {
-    margin-block: 1.2em;
+  .print-intro {
+    display: grid;
+    grid-template-columns: 1.08fr 1fr;
+    grid-template-rows: max-content 1fr;
+    column-gap: 6%;
+    row-gap: clamp(2.5rem, 3.4vw, 4rem);
+  }
+  .print-intro h1 {
+    font-size: min(7.55vw, 7.8rem);
+    line-height: 1.05;
+    margin-left: -0.035em;
+  }
+  .cases {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    width: 100%;
+    aspect-ratio: 0.85;
+    object-fit: cover;
+    align-self: start;
+  }
+  .instructions {
+    max-width: 26em;
+    align-self: start;
+  }
+  .printing p + p {
+    margin-top: 0.95em;
+  }
+  .printing .submit {
+    margin-block: 1.5em 2.2em;
+    font-weight: 600;
+  }
+  .specs,
+  .filament {
+    font-size: 0.9em;
+  }
+  .specs span {
+    display: block;
+    font-family: var(--ph-font-mono);
+  }
+  .filament {
+    margin-top: 1em;
+  }
+  .clock {
+    display: grid;
+    grid-template-columns: 20fr 34fr 36fr;
+    gap: clamp(0.6rem, 1.25vw, 1.5rem);
+    margin-top: clamp(3rem, 6vw, 7rem);
+    align-items: center;
+  }
+  .clock img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .clock img:first-child {
+    aspect-ratio: 0.75;
+  }
+  .clock img:nth-child(2) {
+    aspect-ratio: 1.27;
+    object-position: 50% 86%;
+  }
+  .clock figcaption {
+    margin-left: 3vw;
+  }
+  @media (max-width: 1000px) {
+    .print-intro {
+      column-gap: 4%;
+    }
+    .cases {
+      aspect-ratio: 3 / 4;
+      align-self: center;
+    }
+    .clock figcaption {
+      margin-left: 1vw;
+    }
+  }
+  @media (max-width: 760px) {
+    .printing {
+      padding-top: 6rem;
+    }
+    .print-intro {
+      display: block;
+    }
+    .print-intro h1 {
+      font-size: 14.8vw;
+    }
+    .cases {
+      aspect-ratio: 1;
+      margin-block: 1.5rem;
+    }
+    .instructions {
+      max-width: 32rem;
+    }
+    .clock {
+      grid-template-columns: 20fr 34fr;
+    }
+    .clock figcaption {
+      grid-column: 1 / -1;
+      margin: 0.75rem 0 0;
+    }
   }
 </style>

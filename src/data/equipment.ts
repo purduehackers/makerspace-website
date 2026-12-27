@@ -23,21 +23,6 @@ type EquipmentSection = {
   }[];
 };
 
-// Each tuple gives width, depth and height in mm for one usable configuration.
-// The H2D Pro's combined area is larger than either nozzle can reach alone.
-const bambu = 'Bambu Lab H2D Pro';
-const prusa = 'Prusa CORE One';
-export const modes = [
-  { printer: bambu, label: 'Single nozzle', choice: 'Bambu · Single nozzle', name: 'Bambu H2D Pro with one nozzle', size: [325, 320, 325] },
-  { printer: bambu, label: 'Dual nozzle', choice: 'Bambu · Dual nozzle', name: 'Bambu H2D Pro with two nozzles', size: [300, 320, 325] },
-  { printer: prusa, label: 'Build volume', choice: 'Prusa', name: 'Prusa', size: [250, 220, 270] },
-] as const;
-
-function dimensionsFor(name: string) {
-  return modes.filter(mode => mode.printer === name)
-    .map(({ label, size }) => ({ label, value: size.join(' × ') + ' mm' }));
-}
-
 export const equipment: EquipmentSection[] = [
   {
     id: 'printing',
@@ -48,10 +33,11 @@ export const equipment: EquipmentSection[] = [
         layout: 'gallery',
         items: [
           {
-            name: bambu,
+            name: 'Bambu Lab H2D Pro',
             specs: [
               { label: 'Build volume', value: '350 × 320 × 325 mm total' },
-              ...dimensionsFor(bambu),
+              { label: 'Single nozzle', value: '325 × 320 × 325 mm' },
+              { label: 'Dual nozzle', value: '300 × 320 × 325 mm' },
               { label: 'Setup', value: 'Enclosed, dual nozzle, multicolor with AMS' },
             ],
             photo: {
@@ -64,9 +50,9 @@ export const equipment: EquipmentSection[] = [
             },
           },
           {
-            name: prusa,
+            name: 'Prusa CORE One',
             specs: [
-              ...dimensionsFor(prusa),
+              { label: 'Build volume', value: '250 × 220 × 270 mm' },
               { label: 'Setup', value: 'Enclosed, single nozzle' },
             ],
             photo: {

@@ -138,10 +138,21 @@ test('the home page links every guide and each uses the shared equipment invento
   }
 });
 
-test('shop comparison links the equipment inventory, printer tool and campus sources', async () => {
-  const page = await readFile(new URL('../src/pages/purdue-makerspaces.astro', import.meta.url), 'utf8');
-  for (const link of ['/#equipment', '/3d-printing', 'www.purdue.edu/bidc/get-started/',
-    'lib.purdue.edu/knowledgelab/', 'guides.lib.purdue.edu/3dprinting/Home']) {
-    assert.ok(page.includes(link));
+test('the shop guides lead to the bench, visiting hours and the print queue', async () => {
+  const guide = await readFile(new URL('../src/pages/purdue-makerspaces.astro', import.meta.url), 'utf8');
+  for (const path of ['/#equipment', '/3d-printing', '/hours', 'https://discord.gg/5paFjKzdPE']) {
+    assert.ok(guide.includes('href="' + path + '"'));
+  }
+
+  const printing = await readFile(new URL('../src/pages/3d-printing.astro', import.meta.url), 'utf8');
+  assert.match(printing, /https:\/\/print\.purduehackers\.com\/submit/);
+  assert.match(printing, /https:\/\/blog\.purduehackers\.com\/posts\/i-reinvented-the-wheel/);
+  for (const page of [guide, printing]) {
+    assert.match(page, /<h1>/);
+    assert.doesNotMatch(page, /<(?:canvas|script|input|form)\b/);
+    for (const match of page.matchAll(/\/assets\/[a-z0-9-]+\.webp/g)) {
+      const image = await readFile(new URL('../public' + match[0], import.meta.url));
+      assert.equal(image.toString('ascii', 8, 12), 'WEBP');
+    }
   }
 });

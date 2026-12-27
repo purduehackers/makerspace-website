@@ -1,311 +1,177 @@
 ---
 import ShopGuide from '../components/ShopGuide.astro';
-import ExplodedPad from '../components/ExplodedPad.astro';
 import { equipment } from '../data/equipment';
 
 export const prerender = true;
 const printers = equipment
-  .find((s) => s.id === 'printing')!
-  .groups.find((g) => g.layout === 'gallery')!.items;
-const layers = [
-  ['caps', 'Keycaps'],
-  ['board', 'Circuit board'],
-  ['case', 'Case'],
-];
+  .find((section) => section.id === 'printing')!
+  .groups.find((group) => group.layout === 'gallery')!.items;
 ---
 
 <ShopGuide
   path="/purdue-makerspaces"
-  title="Purdue makerspaces for personal projects | Purdue Hackers"
-  description="Where should you build a personal project at Purdue? Take apart a six-key keyboard to find a soldering bench, a 3D printer, a wood shop and a sticker printer in West Lafayette."
+  title="Inside the Purdue Hackers makerspace | BHEE 280N"
+  description="Purdue Hackers runs a student makerspace in BHEE 280N. Bring your personal projects to our electronics bench and 3D printers. Every major is welcome."
 >
-  <section class="desk" aria-labelledby="title">
-    <h1 id="title">Purdue <br />Makerspaces</h1>
-    <div class="drawing"><ExplodedPad /></div>
-    <div class="explore">
-      <p class="prompt">Say you’re making a tiny keyboard. Pick a part.</p>
-      <nav class="layers" aria-label="Keyboard parts">
-        {
-          layers.map(([id, label]) => (
-            <a href={'#' + id} data-select={id} aria-controls={id}>
-              {label}
-            </a>
-          ))
-        }
-      </nav>
-      <div class="notes" aria-live="polite">
-        <section id="board" aria-label="Circuit board">
-          <h2>Solder it at Purdue Hackers.</h2>
-          <p>
-            Bring your board and switches to <a href="/#visit">BHEE 280N</a>. We have irons and wire.
-            Any Purdue student can use the shop while an organizer’s here.
-          </p>
-          <p><a href="/hours">Check staffed hours ↗</a></p>
-        </section>
-        <section id="caps" aria-label="Keycaps">
-          <h2>Print the labels in WALC.</h2>
-          <p>
-            Draw your own icons or <a href="/assets/macropad-icons.svg" download>take ours (SVG)</a>.
-            Lay them out on a sticker sheet for the <a href="https://lib.purdue.edu/knowledgelab/"
-              >Knowledge Lab</a
-            > in WALC 3007. Reserve the printer and submit your file for review first.
-          </p>
-          <p>
-            <a href="https://calendar.lib.purdue.edu/space/182313">Reserve the sticker printer ↗</a>
-          </p>
-        </section>
-        <section id="case" aria-label="Keyboard case">
-          <h2>Print the case or cut it from wood.</h2>
-          <p>
-            Making a plastic case? Print just the edge with the USB cutout first. Plug your cable in. If
-            the plug clears the wall, print the rest. For a wooden case, start at <a href="#bechtel"
-              >Bechtel</a
-            >.
-          </p>
-          <p><a href="/3d-printing">Will it fit our printers? ↗</a></p>
-        </section>
+  <article class="inside">
+    <header class="opening">
+      <h1>Inside our<br />makerspace</h1>
+      <div>
+        <p>
+          You know that project you keep sketching in the margins of your notes? We built a
+          makerspace at Purdue for exactly that.
+        </p>
+        <p>
+          Purdue Hackers runs the shop in <strong>BHEE 280N</strong>, on the second floor of Brown
+          Family Hall. Any Purdue student can use it.
+        </p>
       </div>
-    </div>
-    <a class="more" href="#shops">All four shops ↓</a>
-  </section>
+    </header>
 
-  <section class="shops" id="shops" aria-labelledby="compare">
-    <h2 id="compare">Which Purdue makerspace should I use?</h2>
-    <p>
-      Start with the part you’re trying to make. You can use more than one shop for the same project.
-    </p>
-    <dl>
-      <div id="hackers">
-        <dt>Purdue Hackers <span>BHEE 280N</span></dt>
-        <dd>
-          For soldering, breadboarding and 3D printing a personal project. We have a {printers[0].name} and
-          a Prusa. <a href="/3d-printing">Check your part’s dimensions</a> or <a href="/#equipment"
-            >see the tools</a
-          >. <a href="/#visit">Message us for entry</a> before you head over.
-        </dd>
+    <figure class="room">
+      <img
+        src="/assets/bhee-280n.webp"
+        alt="The electronics bench on the left and two shelves of 3D printers on the right in BHEE 280N."
+        width="1600"
+        height="759"
+        fetchpriority="high"
+      />
+      <figcaption>
+        <p>
+          On the left is our <a href="/#equipment">electronics bench</a>. We’ve got breadboards,
+          microcontrollers, wire, soldering irons and a whole lot of tiny drawers.
+        </p>
+        <p>
+          On the right are our <a href="/3d-printing">3D printers</a>. Design a case for your board
+          and print it on the
+          {printers.map((printer) => printer.name).join(' or the ')}.
+        </p>
+      </figcaption>
+    </figure>
+
+    <section class="friday">
+      <div class="workbench">
+        <img
+          src="/assets/handhelds.webp"
+          width="1280"
+          height="960"
+          loading="lazy"
+          alt="A pink handheld game console taken apart next to its circuit boards at Hack Night."
+        />
+        <img
+          src="/assets/hack-night-electronics.webp"
+          width="1280"
+          height="853"
+          loading="lazy"
+          alt="Two people working on the wiring for a project at a Hack Night table."
+        />
       </div>
-      <div id="bechtel">
-        <dt>Bechtel <span>Innovation Design Center</span></dt>
-        <dd>
-          For <a href="https://www.purdue.edu/bidc/resources/">woodworking and metalworking</a>, or
-          making the board itself on a <a href="https://www.purdue.edu/bidc/resources/electronics/"
-            >PCB mill</a
-          >. Take the <a href="https://www.purdue.edu/bidc/get-started/">membership quiz</a>, then bring
-          a sketch and your material choices to a peer mentor consultation to book equipment time.
-        </dd>
+      <div>
+        <h2>Come by!</h2>
+        <p>
+          Pick a time during <a href="/hours">staffed hours</a> and ping Neel on <a
+            href="https://discord.gg/5paFjKzdPE">Discord</a
+          > before you head over. He’ll let you in.
+        </p>
+        <p>
+          On Friday nights we take over BHEE 270 and 280 for
+          <a href="https://www.purduehackers.com/#hack-night">Hack Night</a>. Bring whatever you’re
+          working on. We’d love to see it.
+        </p>
       </div>
-      <div id="library">
-        <dt>Purdue Libraries <span>WALC · Second floor</span></dt>
-        <dd>
-          For a 3D print for class or research. <a href="https://guides.lib.purdue.edu/3dprinting/Home"
-            >Check the print requirements</a
-          >, submit online and wait for a pickup email. For personal projects, <a href="/3d-printing">print with Purdue Hackers</a>.
-        </dd>
-      </div>
-      <div id="lab">
-        <dt>Knowledge Lab <span>WALC 3007</span></dt>
-        <dd>
-          For <a href="https://lib.purdue.edu/knowledgelab/">stickers and buttons</a>, or <a
-            href="https://guides.lib.purdue.edu/klabsewing">sewing</a
-          > a pouch for your keyboard. Check the reservation and training requirements for the machine you
-          need.
-        </dd>
-      </div>
-    </dl>
-  </section>
+    </section>
+  </article>
 </ShopGuide>
 
-<script>
-  const area = document.querySelector<HTMLElement>('.desk')!;
-  const choices = [...area.querySelectorAll<HTMLElement | SVGAElement>('[data-select]')];
-  const pages = [...area.querySelectorAll<HTMLElement>('.notes section')];
-  function show(id: string) {
-    pages.forEach((page) => {
-      page.hidden = page.id !== id;
-    });
-    choices.forEach((button) =>
-      button.setAttribute('aria-current', String(button.dataset.select === id)),
-    );
-  }
-  for (const control of choices) {
-    control.addEventListener('click', (e) => {
-      if (!(e instanceof MouseEvent) || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      e.preventDefault();
-      show(control.dataset.select!);
-      history.replaceState(null, '', '#' + control.dataset.select);
-    });
-  }
-  function fromHash() {
-    const active = pages.find((page) => '#' + page.id === location.hash);
-    if (active) show(active.id);
-    else if (!location.hash || !area.classList.contains('ready')) show('board');
-  }
-  fromHash();
-  area.classList.add('ready');
-  window.addEventListener('hashchange', fromHash);
-</script>
-
 <style>
-  .desk {
-    position: relative;
-    isolation: isolate;
-    min-height: 100svh;
+  .inside {
+    width: min(88vw, 91rem);
+    margin-inline: auto;
+    padding-block: clamp(7rem, 9vw, 11rem) clamp(4rem, 7vw, 8rem);
+  }
+  .opening,
+  .friday {
     display: grid;
-    grid-template-areas: 'name sketch' 'copy sketch';
-    grid-template-columns: 45% 55%;
-    grid-template-rows: auto 1fr;
-    align-items: start;
-    gap: 4rem 0;
-    padding: clamp(7rem, 15svh, 10rem) var(--inset) clamp(3rem, 7svh, 5rem);
+    grid-template-columns: 1.32fr 1fr;
+    align-items: center;
+    gap: 7%;
   }
-  h1 {
-    grid-area: name;
-    z-index: 1;
-    pointer-events: none;
-    mix-blend-mode: difference;
+  .opening h1 {
+    font-size: min(8.5vw, 8.85rem);
+    margin-left: -0.03em;
   }
-  .drawing {
-    grid-area: sketch;
-    position: relative;
+  .inside p + p {
+    margin-top: 1em;
+  }
+  .room {
+    margin-block: clamp(2rem, 4vw, 4rem) clamp(4rem, 7vw, 8rem);
+  }
+  .room img {
     width: 100%;
-    min-height: 100%;
   }
-  .drawing :global(svg.pad) {
-    position: absolute;
-    inset: -4% 0 0;
-    width: 108%;
-    height: 107%;
-  }
-  .explore {
-    grid-area: copy;
-    align-self: end;
-    width: min(100%, 25em);
-    z-index: 1;
-  }
-  .layers {
-    display: flex;
-    gap: clamp(0.75rem, 2.1vw, 2rem);
-    margin: 1.1rem 0 1.55rem;
-  }
-  .layers a,
-  .more,
-  dt span {
-    text-transform: uppercase;
-    font: 600 clamp(0.86rem, 1.25vw, 1.1rem)/1.1 var(--ph-font-mono);
-  }
-  .layers a {
-    display: block;
-    padding: 0.68rem 0;
-    border-bottom: 2px solid #666;
-  }
-  .layers a[aria-current='true'],
-  .layers a:hover {
-    border-color: var(--lemon);
-    color: var(--lemon);
-  }
-  .notes h2 {
-    font-size: clamp(2rem, 3vw, 3.25rem);
-  }
-  .notes p {
-    margin-top: 1rem;
-  }
-  .desk.ready .notes {
-    min-height: 12.5em;
-  }
-  .desk:not(.ready) .notes section + section {
-    margin-top: 2rem;
-  }
-  .more {
-    position: absolute;
-    bottom: 2.4rem;
-    right: var(--inset);
-    padding-block: 0.5rem;
-  }
-  .shops {
-    max-width: 74rem;
-    margin: 0 auto;
-    padding: 7rem var(--inset);
-  }
-  .shops h2 {
-    max-width: 14em;
-  }
-  .shops p {
-    max-width: 30em;
-    margin: 1.6rem 0 4rem;
-  }
-  dl > div {
+  .room figcaption {
     display: grid;
-    grid-template-columns: 4fr 7fr;
-    gap: 1.5rem;
-    padding-block: 2.2rem;
-    border-top: 1px solid #444;
+    grid-template-columns: 1fr 1fr;
+    gap: 7vw;
+    font-size: 0.92em;
+    margin-top: 1.15em;
   }
-  dl > div:target dt {
-    color: var(--lemon);
+  .room figcaption p {
+    margin: 0;
   }
-  dt {
-    font-size: 1.5em;
-    line-height: 1.1;
+  .friday h2 {
+    margin-bottom: 0.45em;
   }
-  dt span {
-    display: block;
-    margin-top: 0.75rem;
-    font-size: 0.92rem;
-    color: #c6c6c6;
+  .workbench {
+    display: grid;
+    grid-template-columns: 1fr 1.38fr;
+    gap: 0.8rem;
+    align-items: end;
   }
-  dd {
-    line-height: 1.5;
-    text-wrap: pretty;
+  .workbench img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .workbench img:first-child {
+    aspect-ratio: 0.86;
+    object-position: 46% center;
+  }
+  .workbench img:last-child {
+    aspect-ratio: 1.2;
+    object-position: 60% 50%;
   }
   @media (max-width: 820px) {
-    .desk {
-      grid-template-areas: 'name' 'sketch' 'copy';
-      grid-template-columns: 1fr;
-      grid-template-rows: auto minmax(16rem, 38svh) auto;
-      padding-top: 6.2rem;
-      gap: 1rem;
+    .opening,
+    .friday {
+      display: block;
     }
-    .drawing :global(svg.pad) {
-      inset: 0;
-      height: 100%;
-      width: 100%;
+    .opening h1 {
+      font-size: 14vw;
+      margin-bottom: 1.5rem;
     }
-    .explore {
-      width: 100%;
-      max-width: 33rem;
-      justify-self: center;
+    .inside {
+      padding-top: 6rem;
     }
-    .layers {
-      margin: 0.55rem 0 1.4rem;
-      gap: 1.75rem;
+    .inside p {
+      max-width: 34rem;
     }
-    .notes h2 {
-      font-size: clamp(1.65rem, 7.1vw, 2.4rem);
+    .room {
+      margin-bottom: 3rem;
     }
-    .desk.ready .notes {
-      min-height: 0;
+    .room figcaption {
+      display: block;
+      font-size: 1em;
     }
-    .more {
-      position: static;
-      justify-self: start;
-      margin-top: 1.75rem;
+    .room figcaption p + p {
+      margin-top: 0.8em;
     }
-    .shops {
-      padding-top: 3rem;
-      padding-bottom: 3rem;
+    .workbench {
+      gap: 0.5rem;
+      margin-bottom: 1.6rem;
     }
-    dl > div {
-      grid-template-columns: 1fr;
-      gap: 1rem;
-      padding-block: 1.7rem;
-    }
-    .shops p {
-      margin: 1.4rem 0 2.5rem;
-    }
-  }
-  @media (max-width: 370px) {
-    .layers {
-      gap: 1rem;
+    .friday h2 {
+      font-size: 11vw;
     }
   }
 </style>
