@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { equipment, printProfiles } from '../src/data/equipment.ts';
 import {
   AFTERHOURS_URL,
   BRINTON_URL,
@@ -126,4 +127,88 @@ test('JSON-LD serialization escapes script-breaking characters', () => {
   const serialized = serializeJsonLd({ headline: '</script><p>x' });
   assert.equal(serialized.includes('</script>'), false);
   assert.match(serialized, /\\u003c\/script>/);
+});
+
+test('the home page links each public route and the guide uses its own canonical path', async () => {
+  const home = await readFile(new URL('../src/pages/index.astro', import.meta.url), 'utf8');
+  for (const path of PUBLIC_PATHS.slice(1)) {
+    assert.ok(home.includes(`href="${path}"`));
+    const page = await readFile(new URL(`../src/pages${path}.astro`, import.meta.url), 'utf8');
+    assert.ok(page.includes(`path="${path}"`));
+  }
+});
+
+test('directions keep the room and floor available without the campus map', async () => {
+  const source = await readFile(new URL('../src/pages/purdue-makerspaces.astro', import.meta.url), 'utf8');
+  const text = source.slice(source.indexOf('</figure>')).replace(/\s+/g, ' ');
+  for (const item of ['BHEE 280N', 'second floor', 'Brown Family Hall', '465 Northwestern Ave']) {
+    assert.ok(text.includes(item));
+  }
+  assert.ok(source.includes('https://www.openstreetmap.org/copyright'));
+  assert.ok(text.includes('href="/hours"'));
+  assert.ok(text.includes('https://discord.gg/'));
+  assert.ok(text.includes('href={directions}'));
+});
+
+test('the diagrams and equipment list agree on single-nozzle limits', () => {
+  const inventory = equipment
+    .find((section) => section.id === 'printing')!
+    .groups.find((group) => group.layout === 'gallery')!.items;
+  assert.equal(printProfiles.core.volume, '250 × 220 × 270 mm');
+  assert.equal(printProfiles.h2d.volume, '325 × 320 × 325 mm');
+  for (const { name, volume } of Object.values(printProfiles)) {
+    const item = inventory.find((candidate) => candidate.name === name);
+    const single = item?.specs?.find((s) => s.label === 'Single nozzle');
+    const limit = single ?? item?.specs?.find((s) => s.label === 'Build volume');
+    assert.equal(limit?.value, volume);
+  }
+});
+
+test('the size comparison leads directly to STL submission', async () => {
+  const source = await readFile(new URL('../src/pages/3d-printing.astro', import.meta.url), 'utf8');
+  assert.match(source, /https:\/\/print\.purduehackers\.com\/submit/);
+  assert.match(source, /width × depth × height/i);
+  assert.match(source, /<dd>\{volume\}<\/dd>/);
+  for (const key of Object.keys(printProfiles)) {
+    assert.ok(source.includes('printProfiles.' + key));
+    const machine = key === 'core' ? 'prusa-core-one-plus' : 'bambu-lab-h2d-pro';
+    assert.ok(source.includes('/assets/' + machine + '-print-volume.webp'));
+  }
+});
+
+test('each guide has one primary action and ships its own illustration and preview', async () => {
+  for (const slug of ['purdue-makerspaces', '3d-printing']) {
+    const page = await readFile(new URL('../src/pages/' + slug + '.astro', import.meta.url), 'utf8');
+    assert.equal(page.match(/class="action"/g)?.length, 1);
+    assert.doesNotMatch(page, /<(?:canvas|script|input|form)\b|blog\.purduehackers\.com/);
+    const images = page.match(/\/assets\/[a-z0-9-]+\.webp/g) ?? [];
+    assert.ok(images.some((path) => path.endsWith('-card.webp')));
+    assert.ok(images.some((path) => !path.endsWith('-card.webp')));
+    for (const path of images) {
+      const image = await readFile(new URL('../public' + path, import.meta.url));
+      assert.equal(image.toString('ascii', 8, 12), 'WEBP');
+    }
+  }
+});
+
+test('the print guide connects CAD export, the live queue and pickup in the shop', async () => {
+  const source = await readFile(new URL('../src/pages/3d-printing.astro', import.meta.url), 'utf8');
+  const guide = source.split('slot="details"')[1].replace(/\s+/g, ' ');
+  for (const term of ['Inventor', 'SOLIDWORKS', 'Fusion', 'Onshape', 'millimeters', '10 files', '500 MiB', 'PLA', 'PETG', 'BHEE 280N']) {
+    assert.ok(guide.includes(term), term);
+  }
+  for (const url of ['https://print.purduehackers.com/', '/hours', '/purdue-makerspaces']) {
+    assert.ok(guide.includes('href="' + url + '"'), url);
+  }
+});
+
+test('students can find the bench and continue to the print guide from the directions', async () => {
+  const source = await readFile(new URL('../src/pages/purdue-makerspaces.astro', import.meta.url), 'utf8');
+  const directions = source.split('slot="details"')[1].replace(/\s+/g, ' ');
+  for (const term of ['every major', 'personal projects', 'soldering irons', 'doorbell', 'second floor']) {
+    assert.ok(directions.includes(term), term);
+  }
+  for (const url of ['/#electronics', '/3d-printing', '/hours', '/#visit']) {
+    assert.ok(directions.includes('href="' + url + '"'), url);
+  }
 });

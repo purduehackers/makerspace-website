@@ -15,10 +15,10 @@ const { schedule, entryHref = '#visit' } = Astro.props;
     <h2 class="ph-headline" id="hours-title">Shop hours</h2>
     <p class="ph-subheadline"><span>{schedule.range}</span> <span>Eastern time</span></p>
   </div>
-  <p class="entry-note"><strong>The HIVE doors are locked.</strong> <a href={entryHref}>First visit</a></p>
+  <p class="entry-note"><strong>Message us for entry.</strong> <a href={entryHref}>First visit</a></p>
   {schedule.status !== 'current' && (
     <p class="calendar-status">
-      {schedule.status === 'delayed' ? 'Calendar updates are delayed.' : 'Calendar hours are temporarily unavailable.'}
+      {schedule.status === 'delayed' ? 'Viewing the last saved schedule.' : 'Get the latest staffed hours.'}
       {' '}<a href={calendarUrl}>Check Google Calendar.</a>
     </p>
   )}
@@ -30,7 +30,7 @@ const { schedule, entryHref = '#visit' } = Astro.props;
             <th scope="row">{date}</th>
             <td>
               <span>{time}</span>
-              {title && title !== 'HIVE Makerspace' && title !== 'The Makerspace' && <small>{title}</small>}
+              {title && <small>{title}</small>}
               {location && <small>{location}</small>}
               {description && <small class="calendar-description">{description}</small>}
             </td>
@@ -38,11 +38,11 @@ const { schedule, entryHref = '#visit' } = Astro.props;
         ))}
       </tbody>
     </table>
-  ) : schedule.status !== 'unavailable' && <p class="calendar-status">No staffed hours are listed for these dates.</p>}
+  ) : schedule.status !== 'unavailable' && <p class="calendar-status">For the next staffed shift, <a href={calendarUrl}>check the shop calendar</a>.</p>}
   <div class="hack-night">
     <a href="https://events.purduehackers.com/">
       <span>Friday Hack Night</span>
-      <span>8 PM in the HIVE</span>
+      <span>8 PM · BHEE 270/280</span>
       <Icon name="external-link" />
     </a>
   </div>
