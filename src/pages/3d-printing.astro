@@ -1,202 +1,215 @@
 ---
 import ShopGuide from '../components/ShopGuide.astro';
-import { equipment } from '../data/equipment';
+import { printProfiles } from '../data/equipment';
 
 export const prerender = true;
-const shop = equipment.find((section) => section.id === 'printing')!;
-const printers = shop.groups.find((group) => group.layout === 'gallery')!.items;
-const cases = {
-  src: '/assets/alarm-cases.webp',
-  width: 1260,
-  height: 1680,
-  alt: 'Four prints of a bright yellow, sun-shaped alarm clock case laid out on a table.',
+const printers = [
+  {
+    ...printProfiles.core,
+    src: '/assets/prusa-core-one-plus-print-volume.webp',
+    alt: 'Prusa with an orange door edge, a side spool and its print volume outlined in yellow.',
+  },
+  {
+    ...printProfiles.h2d,
+    src: '/assets/bambu-lab-h2d-pro-print-volume.webp',
+    alt: 'Bambu with filament units above its dual nozzles and the single-nozzle print volume in yellow.',
+  },
+];
+const preview = {
+  src: '/assets/3d-printing-card.webp',
+  width: 1200,
+  height: 630,
+  alt: '3D printing at Purdue Hackers. Our Prusa and Bambu printers with the space for a single-nozzle print shown in yellow.',
 };
 ---
 
 <ShopGuide
   path="/3d-printing"
   title="3D printing at Purdue | Purdue Hackers"
-  description="Send Purdue Hackers an STL for your personal project. We print in BHEE 280N on a Bambu Lab H2D Pro and a Prusa CORE One. Open to every Purdue student."
-  photo={cases}
+  description="3D print at Purdue Hackers in BHEE 280N. Compare the Prusa CORE One+ and Bambu Lab H2D Pro, export an STL, submit it online and pick up your print."
+  more={{ id: 'prepare', label: 'From CAD to pickup' }}
+  photo={preview}
 >
-  <article class="printing">
-    <div class="print-intro">
-      <h1>3D printing<br />at Purdue</h1>
-      <img class="cases" {...cases} fetchpriority="high" />
-      <div class="instructions">
-        <p>
-          Any Purdue student can print a personal project with us. Our printers live in <a
-            href="/#visit">BHEE 280N</a
-          >.
-        </p>
-        <p>
-          Export your model as an STL in millimeters. Sign in with your Purdue Hackers ID, upload
-          the file, pick a printer and confirm your print.
-        </p>
-        <p class="submit">
-          <a href="https://print.purduehackers.com/submit">Send us your STL ↗</a>
-        </p>
-        <div class="specs">
-          {
-            printers.map((printer) => {
-              const single = printer.specs?.find((spec) => spec.label === 'Single nozzle');
-              const volume = single ?? printer.specs?.find((spec) => spec.label === 'Build volume');
-              return (
-                <p>
-                  <strong>{printer.name}</strong>
-                  {volume && (
-                    <span>
-                      {volume.value}
-                      {single && ' (single nozzle)'}
-                    </span>
-                  )}
-                </p>
-              );
-            })
-          }
+  <Fragment slot="title">3D<br />printing</Fragment>
+  <figure slot="scene">
+    <dl>
+      {
+        printers.map(({ name, src, alt, volume }) => (
+          <div>
+            <dt>
+              <img {src} width="1092" height="1371" {alt} fetchpriority="high" />
+              {name}
+            </dt>
+            <dd>{volume}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <figcaption>Single-nozzle print volume <span>Width × depth × height</span></figcaption>
+  </figure>
+  <p>
+    Any Purdue student can 3D print in BHEE 280N. Upload an STL with your Purdue Hackers ID to see
+    which printer fits your part.
+  </p>
+  <a class="action" href="https://print.purduehackers.com/submit"
+    >Submit a print <span aria-hidden="true">↗</span></a
+  >
+  <Fragment slot="details">
+    <div>
+      <h2 id="prepare-heading">Export an STL</h2>
+      <p>
+        Our print queue uses millimeters by default. Printing an enclosure? Export the lid and base
+        separately so you can lay each part flat on the bed.
+      </p>
+      <dl class="exports">
+        <div>
+          <dt>Inventor</dt>
+          <dd>Save Copy As → STL → Options → Millimeter.</dd>
         </div>
-        <p class="filament">
-          We stock PLA. For PETG or a specific color, ask us in
-          <a href="https://discord.gg/5paFjKzdPE">#makerspace</a>.
-        </p>
-      </div>
+        <div>
+          <dt>SOLIDWORKS</dt>
+          <dd>File → Save As → STL → Options. Set units to millimeters.</dd>
+        </div>
+        <div>
+          <dt>Fusion</dt>
+          <dd>Right-click the body → Save As Mesh → STL (Binary). Set Unit Type to Millimeter.</dd>
+        </div>
+        <div>
+          <dt>Onshape</dt>
+          <dd>Right-click the part → Export. Choose STL and Millimeter.</dd>
+        </div>
+      </dl>
     </div>
-    <figure class="clock">
-      <img
-        src="/assets/alarm-soldering.webp"
-        width="310"
-        height="552"
-        alt="Taylor soldering wires for the clock with the yellow case on the table."
-        loading="lazy"
-      />
-      <img
-        src="/assets/alarm-clock.webp"
-        width="960"
-        height="1280"
-        alt="The assembled yellow alarm clock with a button in the center of the sun."
-        loading="lazy"
-      />
-      <figcaption>
-        <p>
-          Nathaniel Kemme Nash wanted to wake up without reaching for his phone. So he made a <a
-            href="https://blog.purduehackers.com/posts/i-reinvented-the-wheel"
-            >Bluetooth alarm clock shaped like the sun</a
-          >.
-        </p>
-        <p>
-          The yellow parts above are four iterations of the case. The lid twists off so he can get
-          to the electronics inside. This was his first hardware project!
-        </p>
-      </figcaption>
-    </figure>
-  </article>
+    <div>
+      <h3 id="fit">Will it fit?</h3>
+      <p>
+        <a href="https://print.purduehackers.com/submit">Upload your STL</a> to check the fit. The preview
+        starts on the Prusa and switches to the Bambu for larger parts. Rotate each part and check one
+        dimension you know. You can send up to 10 files at once, 500 MiB each.
+      </p>
+      <h3 id="filament">Which filament?</h3>
+      <p>
+        We stock PLA. For PETG, a specific color or your own spool, ask in <a
+          href="https://discord.gg/5paFjKzdPE">#makerspace on Discord</a
+        > first. Choose your material, color and number of copies, then confirm your print.
+      </p>
+      <h3 id="pickup">When can I pick it up?</h3>
+      <p>
+        The preview estimates machine time for one copy. Check the <a
+          href="https://print.purduehackers.com/">live queue</a
+        > to see what’s ahead of you. When your print is complete, pick it up in <a
+          href="/purdue-makerspaces">BHEE 280N</a
+        > during <a href="/hours">staffed hours</a>.
+      </p>
+    </div>
+  </Fragment>
 </ShopGuide>
 
 <style>
-  .printing {
-    width: min(88vw, 91rem);
-    margin-inline: auto;
-    padding-block: clamp(7rem, 9vw, 10rem) clamp(3rem, 7vw, 8rem);
+  .exports {
+    margin-top: 1.5em;
+    font-size: 0.93em;
   }
-  .print-intro {
+  .exports div {
     display: grid;
-    grid-template-columns: 1.08fr 1fr;
-    grid-template-rows: max-content 1fr;
-    column-gap: 6%;
-    row-gap: clamp(2.5rem, 3.4vw, 4rem);
+    grid-template-columns: 7.4em 1fr;
+    gap: 0 1em;
+    padding-block: 0.85em;
+    border-top: 1px solid #393836;
   }
-  .print-intro h1 {
-    font-size: min(7.55vw, 7.8rem);
-    line-height: 1.05;
-    margin-left: -0.035em;
+  .exports dt {
+    font: 700 1em/1.5 var(--ph-font-mono);
+    color: var(--lemon);
   }
-  .cases {
-    grid-column: 2;
-    grid-row: 1 / -1;
-    width: 100%;
-    aspect-ratio: 0.85;
-    object-fit: cover;
-    align-self: start;
-  }
-  .instructions {
-    max-width: 26em;
-    align-self: start;
-  }
-  .printing p + p {
-    margin-top: 0.95em;
-  }
-  .printing .submit {
-    margin-block: 1.5em 2.2em;
-    font-weight: 600;
-  }
-  .specs,
-  .filament {
-    font-size: 0.9em;
-  }
-  .specs span {
-    display: block;
-    font-family: var(--ph-font-mono);
-  }
-  .filament {
-    margin-top: 1em;
-  }
-  .clock {
-    display: grid;
-    grid-template-columns: 20fr 34fr 36fr;
-    gap: clamp(0.6rem, 1.25vw, 1.5rem);
-    margin-top: clamp(3rem, 6vw, 7rem);
-    align-items: center;
-  }
-  .clock img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .clock img:first-child {
-    aspect-ratio: 0.75;
-  }
-  .clock img:nth-child(2) {
-    aspect-ratio: 1.27;
-    object-position: 50% 86%;
-  }
-  .clock figcaption {
-    margin-left: 3vw;
-  }
-  @media (max-width: 1000px) {
-    .print-intro {
-      column-gap: 4%;
-    }
-    .cases {
-      aspect-ratio: 3 / 4;
-      align-self: center;
-    }
-    .clock figcaption {
-      margin-left: 1vw;
-    }
-  }
-  @media (max-width: 760px) {
-    .printing {
-      padding-top: 6rem;
-    }
-    .print-intro {
+  @media (width < 480px) {
+    .exports div {
       display: block;
     }
-    .print-intro h1 {
-      font-size: 14.8vw;
+    .exports dt {
+      margin-bottom: 0.24em;
     }
-    .cases {
-      aspect-ratio: 1;
-      margin-block: 1.5rem;
+  }
+
+  figure {
+    position: absolute;
+    z-index: -1;
+    right: clamp(2.1vw, (100vw - 166svh) * 0.25, 5vw);
+    top: 50%;
+    transform: translateY(-50%);
+    width: min(58.4vw, max(30rem, 105svh));
+    text-align: center;
+  }
+  figure dl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    font-size: clamp(1.1rem, 1.65vw, 1.65rem);
+  }
+  img {
+    width: 100%;
+    height: auto;
+  }
+  figure dt {
+    font-weight: 600;
+  }
+  figure dd {
+    color: var(--lemon);
+    font: 600 0.94em/1.4 var(--ph-font-mono);
+    white-space: nowrap;
+  }
+  figcaption {
+    font-size: 0.84em;
+    margin-top: 1.9em;
+    color: #cfccc7;
+  }
+  figcaption span::before {
+    content: '·';
+    margin-inline: 0.5em;
+  }
+  @media (max-width: 620px), (max-width: 820px) and (min-height: 540px), (max-aspect-ratio: 1/1) {
+    figure {
+      position: relative;
+      right: auto;
+      top: auto;
+      transform: none;
+      width: min(98vw, max(27rem, 58svh));
+      margin: 0 -4vw;
+      align-self: center;
+      justify-self: center;
+      padding-bottom: 1.75rem;
     }
-    .instructions {
-      max-width: 32rem;
+    figure dl {
+      font-size: clamp(0.9rem, 4.05vw, 1.32rem);
     }
-    .clock {
-      grid-template-columns: 20fr 34fr;
+    figure dd {
+      font-size: clamp(1rem, 4.6vw, 1.3rem);
     }
-    .clock figcaption {
-      grid-column: 1 / -1;
-      margin: 0.75rem 0 0;
+    figcaption {
+      font-size: clamp(0.81rem, 3.4vw, 1rem);
+      margin-top: 1.25em;
+    }
+  }
+  @media (max-width: 500px) and (max-height: 720px) {
+    figure {
+      padding-bottom: 1rem;
+    }
+    figcaption {
+      margin-top: 0.65em;
+    }
+  }
+  @media (min-width: 621px) and (max-height: 539px) {
+    figure {
+      width: min(55vw, max(22rem, 108svh));
+      right: 2.25vw;
+    }
+    figure dl {
+      font-size: clamp(0.91rem, 1.95vw, 1.1rem);
+    }
+    figure dd {
+      font-size: max(0.94rem, 0.95em);
+    }
+    figcaption {
+      font-size: 0.79rem;
+      margin-top: 0.75em;
     }
   }
 </style>

@@ -1,177 +1,276 @@
 ---
 import ShopGuide from '../components/ShopGuide.astro';
-import { equipment } from '../data/equipment';
+import Glider from '../components/ph/Glider.astro';
 
 export const prerender = true;
-const printers = equipment
-  .find((section) => section.id === 'printing')!
-  .groups.find((group) => group.layout === 'gallery')!.items;
+const map = {
+  src: '/assets/bhee-280n-campus-map.webp',
+  width: 2720,
+  height: 2000,
+  alt: 'Brown Family Hall highlighted on Northwestern Avenue, east of the Engineering Fountain at Purdue.',
+};
+// The target and leader share the campus illustration’s 1360 × 1000 coordinate system.
+const room = { x: 932, y: 511 };
+const marker = { left: (room.x / 1360) * 100 + '%', top: (room.y / 1000) * 100 + '%' };
+const elbow = room.y - (room.x - 828);
+const leader = `M828 240V${elbow}L${room.x} ${room.y}`;
+const directions =
+  'https://www.google.com/maps/search/?api=1&query=Brown+Family+Hall+465+Northwestern+Ave+West+Lafayette+IN';
 ---
 
 <ShopGuide
   path="/purdue-makerspaces"
-  title="Inside the Purdue Hackers makerspace | BHEE 280N"
-  description="Purdue Hackers runs a student makerspace in BHEE 280N. Bring your personal projects to our electronics bench and 3D printers. Every major is welcome."
+  title="Find the Purdue Hackers makerspace | BHEE 280N"
+  description="Find the Purdue Hackers makerspace in BHEE 280N. Every Purdue student can use our electronics bench, soldering irons and 3D printers for personal projects."
+  more={{ id: 'visit', label: 'Your first visit' }}
+  photo={{
+    src: '/assets/find-bhee-card.webp',
+    width: 1200,
+    height: 630,
+    alt: 'Find the Purdue Hackers makerspace in BHEE 280N on the second floor of Brown Family Hall.',
+  }}
 >
-  <article class="inside">
-    <header class="opening">
-      <h1>Inside our<br />makerspace</h1>
-      <div>
-        <p>
-          You know that project you keep sketching in the margins of your notes? We built a
-          makerspace at Purdue for exactly that.
-        </p>
-        <p>
-          Purdue Hackers runs the shop in <strong>BHEE 280N</strong>, on the second floor of Brown
-          Family Hall. Any Purdue student can use it.
-        </p>
-      </div>
-    </header>
-
-    <figure class="room">
-      <img
-        src="/assets/bhee-280n.webp"
-        alt="The electronics bench on the left and two shelves of 3D printers on the right in BHEE 280N."
-        width="1600"
-        height="759"
-        fetchpriority="high"
-      />
-      <figcaption>
-        <p>
-          On the left is our <a href="/#equipment">electronics bench</a>. We’ve got breadboards,
-          microcontrollers, wire, soldering irons and a whole lot of tiny drawers.
-        </p>
-        <p>
-          On the right are our <a href="/3d-printing">3D printers</a>. Design a case for your board
-          and print it on the
-          {printers.map((printer) => printer.name).join(' or the ')}.
-        </p>
-      </figcaption>
-    </figure>
-
-    <section class="friday">
-      <div class="workbench">
+  <Fragment slot="title">Find our<br />makerspace</Fragment>
+  <figure class="guide-map" slot="scene">
+    <div class="map">
+      <img {...map} fetchpriority="high" />
+      <svg class="leader" viewBox="0 0 1360 1000" aria-hidden="true">
+        <path d={leader} stroke="var(--lemon)" stroke-width="4"></path>
+        <path d={leader} stroke="black" stroke-width="2"></path>
+      </svg>
+      <span class="marker" style={marker} aria-hidden="true"></span>
+      <span class="pin"><Glider /> BHEE 280N</span>
+      <span aria-hidden="true" class="street">Northwestern Ave</span>
+      <span aria-hidden="true" class="fountain">Engineering<br />Fountain</span>
+      <span aria-hidden="true" class="tower">Bell Tower</span>
+    </div>
+    <figcaption>
+      <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
+    </figcaption>
+  </figure>
+  <p>
+    Any Purdue student can use our shop on the second floor of Brown Family Hall. Ping us in <a
+      href="https://discord.gg/5paFjKzdPE">#makerspace</a
+    > on Discord when you arrive and we’ll let you in.
+  </p>
+  <a class="action" href="/hours">Check staffed hours <span aria-hidden="true">↗</span></a>
+  <p class="address">
+    <strong>BHEE 280N</strong><span aria-hidden="true"> · </span><a href={directions}
+      >465 Northwestern Ave</a
+    >
+  </p>
+  <Fragment slot="details">
+    <div>
+      <h2 id="visit-heading">BHEE 280N</h2>
+      <p>
+        Purdue Hackers runs a makerspace in Purdue ECE on the West Lafayette campus. Students in
+        every major can come in during <a href="/hours">staffed hours</a> to work on personal projects.
+        No application required.
+      </p>
+      <div class="print-photo">
         <img
-          src="/assets/handhelds.webp"
-          width="1280"
-          height="960"
+          src="/assets/bhee-280n.webp"
+          width="1600"
+          height="759"
+          alt="Inside BHEE 280N, with the electronics bench on the left and the 3D printers along the back wall."
           loading="lazy"
-          alt="A pink handheld game console taken apart next to its circuit boards at Hack Night."
-        />
-        <img
-          src="/assets/hack-night-electronics.webp"
-          width="1280"
-          height="853"
-          loading="lazy"
-          alt="Two people working on the wiring for a project at a Hack Night table."
+          decoding="async"
         />
       </div>
-      <div>
-        <h2>Come by!</h2>
-        <p>
-          Pick a time during <a href="/hours">staffed hours</a> and ping Neel on <a
-            href="https://discord.gg/5paFjKzdPE">Discord</a
-          > before you head over. He’ll let you in.
-        </p>
-        <p>
-          On Friday nights we take over BHEE 270 and 280 for
-          <a href="https://www.purduehackers.com/#hack-night">Hack Night</a>. Bring whatever you’re
-          working on. We’d love to see it.
-        </p>
-      </div>
-    </section>
-  </article>
+    </div>
+    <div>
+      <h3 id="directions">From the Engineering Fountain</h3>
+      <p>
+        Head east toward Northwestern Avenue. <a href={directions}>Brown Family Hall</a> is the Electrical
+        Engineering building, marked BHEE on campus maps. You’ll find us on the second floor in room 280N.
+      </p>
+      <h3 id="entry">At the door</h3>
+      <p>
+        Ping us in <a href="https://discord.gg/5paFjKzdPE">#makerspace on Discord</a> or ring the doorbell
+        and ask for the <a href="/#visit">organizer on duty</a>. We’ll let you in. The shop is open
+        while an organizer is in the room.
+      </p>
+      <h3 id="bench">What to bring</h3>
+      <p>
+        Bring your board and the parts you want to solder. Our <a href="/#electronics"
+          >electronics bench</a
+        > has soldering irons, a hot-air gun, breadboards, wire and microcontrollers. You can <a
+          href="/3d-printing">3D print an enclosure</a
+        > in the same room.
+      </p>
+    </div>
+  </Fragment>
 </ShopGuide>
 
 <style>
-  .inside {
-    width: min(88vw, 91rem);
-    margin-inline: auto;
-    padding-block: clamp(7rem, 9vw, 11rem) clamp(4rem, 7vw, 8rem);
+  .address {
+    margin-top: 0.5em;
+    display: flex;
+    gap: 0 0.4em;
+    flex-wrap: wrap;
+    font: 400 0.88em/1.4 var(--ph-font-mono);
   }
-  .opening,
-  .friday {
+  @media (min-width: 821px) and (max-width: 990px) and (min-aspect-ratio: 1/1) {
+    .address span {
+      display: none;
+    }
+    .address {
+      column-gap: 0.7em;
+    }
+  }
+  .address a {
+    text-decoration-thickness: 1px;
+  }
+  .guide-map {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
     display: grid;
-    grid-template-columns: 1.32fr 1fr;
     align-items: center;
-    gap: 7%;
+    justify-items: end;
+    font: 600 1rem/1.05 var(--ph-font-mono);
+    text-transform: uppercase;
   }
-  .opening h1 {
-    font-size: min(8.5vw, 8.85rem);
-    margin-left: -0.03em;
+  .map {
+    position: relative;
+    width: min(88vw, 146svh);
+    margin-right: max(-8vw, -11svh);
+    container-type: inline-size;
   }
-  .inside p + p {
-    margin-top: 1em;
-  }
-  .room {
-    margin-block: clamp(2rem, 4vw, 4rem) clamp(4rem, 7vw, 8rem);
-  }
-  .room img {
+  .map img {
     width: 100%;
+    height: auto;
+    mask-image:
+      radial-gradient(ellipse 54% 53% at 58% 50%, #000 56%, transparent 98%),
+      linear-gradient(135deg, transparent 30%, black 45%);
+    mask-composite: intersect;
   }
-  .room figcaption {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 7vw;
-    font-size: 0.92em;
-    margin-top: 1.15em;
+  .map span {
+    position: absolute;
+    line-height: 1;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    font-size: max(0.8rem, 1.22cqw);
+    text-shadow:
+      0 1px 4px #000,
+      0 -1px 4px #000;
   }
-  .room figcaption p {
-    margin: 0;
+  .map .pin {
+    top: 24%;
+    white-space: nowrap;
+    left: 60.9%;
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    background-color: #000;
+    color: var(--lemon);
+    padding: 0.44em 0.64em;
+    font-size: max(1rem, 1.95cqw);
+    font-weight: 700;
   }
-  .friday h2 {
-    margin-bottom: 0.45em;
+  .pin :global(svg) {
+    width: 0.8em;
+    height: 0.8em;
   }
-  .workbench {
-    display: grid;
-    grid-template-columns: 1fr 1.38fr;
-    gap: 0.8rem;
-    align-items: end;
-  }
-  .workbench img {
+  .leader {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    fill: none;
   }
-  .workbench img:first-child {
-    aspect-ratio: 0.86;
-    object-position: 46% center;
+  .leader path {
+    vector-effect: non-scaling-stroke;
   }
-  .workbench img:last-child {
-    aspect-ratio: 1.2;
-    object-position: 60% 50%;
+  .map .marker {
+    width: clamp(0.6rem, 1.2cqw, 1.2rem);
+    aspect-ratio: 1;
+    background: black;
+    border: 2px solid var(--lemon);
+    outline: 1px solid black;
   }
-  @media (max-width: 820px) {
-    .opening,
-    .friday {
-      display: block;
+  .street {
+    left: 76.3%;
+    top: 46.8%;
+    rotate: 39.5deg;
+    transform-origin: 0 0;
+  }
+  .fountain {
+    left: 24.8%;
+    top: 42.2%;
+  }
+  .tower {
+    left: 19.52%;
+    top: 63.1%;
+  }
+  figcaption {
+    position: absolute;
+    bottom: 1.35rem;
+    right: 2.375rem;
+    text-transform: none;
+    font-size: 0.8rem;
+    color: #aeaead;
+    font-weight: 400;
+  }
+  figcaption a {
+    text-decoration: none;
+  }
+  @media (max-width: 620px), (max-width: 820px) and (min-height: 540px), (max-aspect-ratio: 1/1) {
+    .guide-map {
+      position: relative;
+      justify-items: center;
+      align-content: center;
+      margin-block: 0.7rem 1.4rem;
     }
-    .opening h1 {
-      font-size: 14vw;
-      margin-bottom: 1.5rem;
+    .map {
+      width: min(135vw, max(25rem, 66svh));
+      margin: -3vw -24vw;
+      left: -1.5vw;
     }
-    .inside {
-      padding-top: 6rem;
+    .map img {
+      mask-image: none;
     }
-    .inside p {
-      max-width: 34rem;
+    .tower,
+    .street {
+      display: none;
     }
-    .room {
-      margin-bottom: 3rem;
+    .map .fountain {
+      top: 38%;
+      font-size: max(0.76rem, 1.9cqw);
     }
-    .room figcaption {
-      display: block;
-      font-size: 1em;
+    figcaption {
+      position: relative;
+      bottom: auto;
+      right: auto;
+      justify-self: end;
+      font-size: 0.74rem;
     }
-    .room figcaption p + p {
-      margin-top: 0.8em;
+  }
+  @media (max-width: 500px) and (max-height: 720px) {
+    .guide-map {
+      margin-block: 0 0.65rem;
     }
-    .workbench {
-      gap: 0.5rem;
-      margin-bottom: 1.6rem;
+    .map {
+      width: min(130vw, max(21rem, 56svh));
     }
-    .friday h2 {
-      font-size: 11vw;
+  }
+  @media (min-width: 621px) and (max-height: 539px) {
+    .map {
+      width: min(75vw, 147svh);
+      margin-right: -5vw;
+    }
+    .fountain,
+    .street,
+    .tower {
+      display: none;
+    }
+    .address {
+      font-size: 0.82em;
+    }
+    figcaption {
+      bottom: 0.75rem;
+      right: 1.25rem;
+      font-size: 0.72rem;
     }
   }
 </style>

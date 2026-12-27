@@ -23,20 +23,27 @@ type EquipmentSection = {
   }[];
 };
 
+// Single-nozzle limits in the STL preview, in width × depth × height order.
+// The H2D's combined reach across two nozzles is a separate inventory spec.
+export const printProfiles = {
+  core: { name: 'Prusa CORE One+', volume: '250 × 220 × 270 mm' },
+  h2d: { name: 'Bambu Lab H2D Pro', volume: '325 × 320 × 325 mm' },
+} as const;
+
 export const equipment: EquipmentSection[] = [
   {
     id: 'printing',
     title: '3D printing',
-    action: { label: 'Open PrintHive', href: 'https://print.purduehackers.com/' },
+    action: { label: 'Open print queue', href: 'https://print.purduehackers.com/' },
     groups: [
       {
         layout: 'gallery',
         items: [
           {
-            name: 'Bambu Lab H2D Pro',
+            name: printProfiles.h2d.name,
             specs: [
               { label: 'Build volume', value: '350 × 320 × 325 mm total' },
-              { label: 'Single nozzle', value: '325 × 320 × 325 mm' },
+              { label: 'Single nozzle', value: printProfiles.h2d.volume },
               { label: 'Dual nozzle', value: '300 × 320 × 325 mm' },
               { label: 'Setup', value: 'Enclosed, dual nozzle, multicolor with AMS' },
             ],
@@ -50,9 +57,9 @@ export const equipment: EquipmentSection[] = [
             },
           },
           {
-            name: 'Prusa CORE One',
+            name: printProfiles.core.name,
             specs: [
-              { label: 'Build volume', value: '250 × 220 × 270 mm' },
+              { label: 'Build volume', value: printProfiles.core.volume },
               { label: 'Setup', value: 'Enclosed, single nozzle' },
             ],
             photo: {
