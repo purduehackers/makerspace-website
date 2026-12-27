@@ -27,24 +27,15 @@ type EquipmentSection = {
 // The H2D Pro's combined area is larger than either nozzle can reach alone.
 const bambu = 'Bambu Lab H2D Pro';
 const prusa = 'Prusa CORE One';
-const modes = [
-  { printer: bambu, label: 'Single nozzle', size: [325, 320, 325] },
-  { printer: bambu, label: 'Dual nozzle', size: [300, 320, 325] },
-  { printer: prusa, label: 'Build volume', size: [250, 220, 270] },
+export const modes = [
+  { printer: bambu, label: 'Single nozzle', choice: 'Bambu · Single nozzle', name: 'Bambu H2D Pro with one nozzle', size: [325, 320, 325] },
+  { printer: bambu, label: 'Dual nozzle', choice: 'Bambu · Dual nozzle', name: 'Bambu H2D Pro with two nozzles', size: [300, 320, 325] },
+  { printer: prusa, label: 'Build volume', choice: 'Prusa', name: 'Prusa', size: [250, 220, 270] },
 ] as const;
 
 function dimensionsFor(name: string) {
   return modes.filter(mode => mode.printer === name)
     .map(({ label, size }) => ({ label, value: size.join(' × ') + ' mm' }));
-}
-
-export function matchingModes(width: number, depth: number, height: number) {
-  const part = [width, depth, height];
-  return modes.filter(({ size }) =>
-    part.every((dimension, i) => dimension > 0 && dimension <= size[i]),
-  ).map(({ printer, label }) => label === 'Build volume'
-    ? printer
-    : printer + ' (' + label.toLowerCase() + ')');
 }
 
 export const equipment: EquipmentSection[] = [

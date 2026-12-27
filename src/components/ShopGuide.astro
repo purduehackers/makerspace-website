@@ -1,68 +1,145 @@
 ---
-import Link from './ph/Link.astro';
-import Button from './ph/Button.astro';
-import ThemeScript from './ph/ThemeScript.astro';
-import ThemeToggle from './ph/ThemeToggle.astro';
 import SeoHead from './SeoHead.astro';
-import { DISCORD_URL } from '../lib/seo';
+import Glider from './ph/Glider.astro';
 import '../styles/site.css';
 
 interface Props {
   title: string;
-  heading: string;
   description: string;
   path: string;
 }
-
-const { title, heading, description, path } = Astro.props;
+const { title, description, path } = Astro.props;
 ---
+
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark shop-page">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
     <SeoHead title={title} description={description} path={path} />
-    <ThemeScript />
   </head>
   <body>
-    <main class="shell max-w-3xl pb-16">
-      <nav class="flex items-center justify-between py-6" aria-label="Shop">
-        <Link href="/">The Makerspace</Link>
-        <ThemeToggle class="size-11" />
-      </nav>
-      <h1 class="ph-headline section-title mt-8 mb-6">{heading}</h1>
-      <div class="guide space-y-5 text-lg">
-        <slot />
-        <h2>Getting into the shop</h2>
-        <p>
-          Any Purdue student can use The Makerspace while an organizer is present.
-          The HIVE doors are locked. Check the <Link href="/hours">staffed hours</Link>
-          and ping Neel in <Link href={DISCORD_URL}>Discord</Link> before heading to
-          BHEE 280N inside the HIVE at 465 Northwestern Ave, West Lafayette.
-        </p>
-        <p>
-          Read the <Link href="/#rules">shop rules</Link>. If you want to meet
-          other people building hardware, join us at
-          <Link href="https://events.purduehackers.com/hack-night">Hack Night</Link>.
-          The shop has its own schedule.
-        </p>
-      </div>
-      {path !== '/purdue-makerspaces' && (
-        <p class="mt-6 text-lg"><Link href="/purdue-makerspaces">Compare Purdue makerspaces</Link></p>
-      )}
-      <div class="mt-10 flex flex-wrap gap-4">
-        <Button href="/hours">Check hours</Button>
-        <Button href="/#equipment" variant="outline">All equipment</Button>
-      </div>
-    </main>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <nav class="top" aria-label="Makerspace">
+      <a href="/" class="home" aria-label="The Makerspace home">
+        <Glider />
+        <span>The Makerspace</span>
+      </a>
+      <a class="hours-link" href="/hours">Shop hours ↗</a>
+    </nav>
+    <main id="main"><slot /></main>
+    <footer>
+      <a href="/">← The Makerspace</a>
+      {
+        path === '/purdue-makerspaces' ? (
+          <a href="/3d-printing">Check a print ↗</a>
+        ) : (
+          <a href="/purdue-makerspaces">Purdue makerspaces ↗</a>
+        )
+      }
+    </footer>
   </body>
 </html>
 
-<style>
-  .guide :global(h2) {
-    margin-top: 2.5rem;
+<style is:global>
+  .shop-page {
+    --paper: #fffbf1;
+    --lemon: #ffee00;
+    --inset: clamp(1.5rem, 5vw, 5rem);
+    color-scheme: dark;
+  }
+  .shop-page,
+  .shop-page body {
+    margin: 0;
+    background: #000;
+    color: var(--paper);
+  }
+  .shop-page body {
+    font: 400 clamp(1.07rem, 1.38vw, 1.25rem)/1.4 var(--ph-font-sans);
+  }
+  .shop-page ::selection {
+    color: #fff;
+    background: #6733cc;
+  }
+  .shop-page .top,
+  .shop-page footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    font: 600 1rem/1.1 var(--ph-font-mono);
+  }
+  .shop-page .top {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 5;
+    padding: 1.65rem clamp(1.5rem, 3vw, 3rem);
+    text-transform: uppercase;
+  }
+  .shop-page .home {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+  .shop-page .home svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  .shop-page .top a {
+    padding-block: 0.45rem;
+  }
+  .shop-page :focus-visible {
+    outline: 2px solid var(--lemon);
+    outline-offset: 0.3rem;
+  }
+  .shop-page a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .shop-page a:is(:hover, :focus-visible) {
+    color: var(--lemon);
+  }
+  .shop-page main :is(p, li, dd) a {
+    color: var(--lemon);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .shop-page main :is(p, li, dd) a:hover {
+    color: white;
+  }
+  .shop-page h1,
+  .shop-page h2 {
     font-family: var(--ph-font-pixel);
-    font-size: clamp(1.75rem, 4vw, 2.3rem);
-    line-height: 1.1;
+    font-weight: 400;
+  }
+  .shop-page h1 {
+    font-size: clamp(3rem, 7.3vw, 8rem);
+    line-height: 0.89;
+  }
+  .shop-page h2 {
+    font-size: clamp(2.45rem, 4.7vw, 4.7rem);
+    line-height: 0.99;
+    text-wrap: balance;
+  }
+  .shop-page p {
+    text-wrap: pretty;
+  }
+  .shop-page footer {
+    border-top: 1px solid #333;
+    margin: 0 var(--inset);
+    padding-block: 1.8rem 2rem;
+  }
+  @media (max-width: 700px) {
+    .shop-page h1 {
+      font-size: 13.6vw;
+    }
+    .shop-page .top {
+      font-size: 0.92rem;
+      padding-block: 1.2rem;
+    }
+    .shop-page footer {
+      font-size: 0.875rem;
+    }
   }
 </style>

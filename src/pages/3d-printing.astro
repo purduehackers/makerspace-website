@@ -1,68 +1,45 @@
 ---
 import PrintFit from '../components/PrintFit.astro';
 import ShopGuide from '../components/ShopGuide.astro';
-import Link from '../components/ph/Link.astro';
 import { equipment } from '../data/equipment';
-import { DISCORD_URL } from '../lib/seo';
 
 export const prerender = true;
-const printing = equipment.find(section => section.id === 'printing')!;
-const printers = printing.groups.find(group => group.layout === 'gallery')!.items;
-const filament = printing.groups.find(group => group.title === 'Filament')!;
+const printShop = equipment.find((s) => s.id === 'printing')!;
+const materials = printShop.groups.find((g) => g.title === 'Filament')!.items;
 ---
+
 <ShopGuide
   path="/3d-printing"
-  heading="3D printing at Purdue"
-  title="3D printing at Purdue | The Makerspace by Purdue Hackers"
-  description="Compare printers and build volumes, check filament options and open PrintHive. Purdue students of any major can use The Makerspace in BHEE 280N."
+  title="3D printing at Purdue | Will it fit? · Purdue Hackers"
+  description="Measure an STL in your browser or type in the dimensions. See which Purdue Hackers 3D printer fits your part and how to send it to PrintHive."
 >
-  <p>
-    Need to print an enclosure, a bracket or the next version of a part?
-    These are the printer models listed by The Makerspace inside Purdue HIVE.
-    Start with the outside dimensions of your part in millimeters.
-  </p>
-  <h2>Which printer fits my part?</h2>
-  <p>
-    Compare all three dimensions in the orientation you plan to print.
-    On the H2D Pro, use the limit for your nozzle setup. For example, a part
-    310 mm wide fits the single-nozzle width but exceeds the dual-nozzle width.
-    Leave room for any brim or supports.
-  </p>
   <PrintFit />
-  <div class="grid gap-6 sm:grid-cols-2">
-    {printers.map(printer => (
-      <section class="border-t border-current pt-4">
-        <h3 class="font-semibold">{printer.name}</h3>
-        <dl>
-          {printer.specs?.map(({ label, value }) => (
-            <div class="mt-3">
-              <dt class="ph-subheadline text-sm">{label}</dt>
-              <dd>{value}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-    ))}
-  </div>
-  <h2>What filament can I use?</h2>
-  <ul class="list-disc pl-6">
-    {filament.items.map(item => <li>{item.name}{item.detail && ` (${item.detail})`}</li>)}
-  </ul>
-  <p>{filament.note} Check availability in <Link href={DISCORD_URL}>Discord</Link>
-    before counting on a particular material or color.</p>
-  <h2>How do I submit a print?</h2>
-  <p>
-    Export your part as an STL file. Read the
-    <Link href="https://print.purduehackers.com/guide">PrintHive submission guide</Link>
-    for file limits and settings, then open the
-    <Link href={printing.action!.href}>print queue</Link>.
-    If you’re unsure which printer to choose, share a screenshot, dimensions and
-    material in the makerspace channel. For a case that holds a circuit board,
-    try a small test piece around a connector before printing the full enclosure.
-  </p>
-  <p>
-    Adding a board? Check the <Link href="/electronics">electronics bench</Link>.
-    For help paying for filament or parts, see
-    <Link href="https://grants.purduehackers.com/">Purdue Hackers µgrants</Link>.
-  </p>
+  <section class="send">
+    <h2>Ready to print?</h2>
+    <p>
+      Export your part as an STL in millimeters. <a href="https://print.purduehackers.com/submit"
+        >Sign in to PrintHive</a
+      >, upload it, check the orientation and choose a printer. Follow the confirmation step to put it
+      in the queue.
+    </p>
+    <p>
+      We have {materials[0].name} and a limited supply of {materials[1].name}. If you need a particular
+      color or material, ask in <a href="https://discord.gg/5paFjKzdPE">#makerspace</a> first.
+    </p>
+    <p>
+      Our shop is in the HIVE, in BHEE 280N. Any Purdue student can use it while an organizer’s here. <a
+        href="/hours">Check the hours</a
+      > and <a href="/#visit">arrange entry</a> before you come over.
+    </p>
+  </section>
 </ShopGuide>
+<style>
+  .send {
+    margin: 0 auto;
+    padding: clamp(3rem, 10svh, 8rem) var(--inset);
+    max-width: 48rem;
+  }
+  .send p {
+    margin-block: 1.2em;
+  }
+</style>

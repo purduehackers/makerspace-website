@@ -8,7 +8,7 @@
     "build:vercel": "astro build --config astro.vercel.config.mjs",
     "preview": "astro preview",
     "start": "node ./dist/server/entry.mjs",
-    "test": "node --experimental-strip-types --test tests/seo.test.ts"
+    "test": "node --experimental-strip-types --test tests/*.test.ts"
   },
   "dependencies": {
     "@astrojs/node": "^10.1.4",
