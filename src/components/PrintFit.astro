@@ -46,7 +46,7 @@ const shape = drawing(initial, modes[0].size);
       <button type="reset">Reset</button>
     </div>
     <p id="measure-note" role="status" data-measure>
-      The file stays on your device. We assume millimeters.
+      Your file stays on this device. We read STL units as millimeters.
     </p>
     <fieldset>
       <legend>Printer volume in millimeters</legend>
@@ -192,7 +192,7 @@ const shape = drawing(initial, modes[0].size);
   function measure(file: File) {
     cancel();
     if (!/\.stl$/i.test(file.name) || !file.size || file.size > 500 * 1024 * 1024) {
-      cancel('Choose an STL up to 500 MB. The dimensions haven’t changed.');
+      cancel('Choose an STL up to 500 MB or enter the dimensions by hand.');
       output.value = 'File not measured.';
       return;
     }
@@ -200,7 +200,7 @@ const shape = drawing(initial, modes[0].size);
     turn.disabled = true;
     output.value = 'Measuring…';
     const failed = () => {
-      cancel('Couldn’t measure that STL. The dimensions haven’t changed.');
+      cancel('Export a new STL in millimeters or enter the dimensions by hand.');
       output.value = 'File not measured.';
     };
     try {

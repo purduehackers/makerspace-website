@@ -3,7 +3,6 @@ export const SITE_NAME = 'The Makerspace';
 export const PURDUE_HACKERS_NAME = 'Purdue Hackers';
 export const PURDUE_HACKERS_URL = 'https://www.purduehackers.com/';
 export const DISCORD_URL = 'https://discord.gg/phack';
-export const HIVE_URL = 'https://engineering.purdue.edu/HIVE';
 export const ECE_URL = 'https://engineering.purdue.edu/ECE/';
 export const BRINTON_NAME = 'Chris Brinton';
 export const BRINTON_URL =
@@ -11,7 +10,7 @@ export const BRINTON_URL =
 export const GRANTS_URL = 'https://grants.purduehackers.com';
 export const AFTERHOURS_NAME = 'The Afterhours Foundation, Inc.';
 export const AFTERHOURS_URL = 'https://the.afterhours.foundation/';
-export const OG_IMAGE_PATH = '/assets/hive-hero.webp';
+export const OG_IMAGE_PATH = '/assets/bhee-280n.webp';
 export const OG_IMAGE_WIDTH = 1600;
 export const OG_IMAGE_HEIGHT = 759;
 export const OG_IMAGE_ALT =
@@ -98,11 +97,6 @@ export function makerspaceJsonLd() {
           '3D printing',
           'student hardware projects',
         ],
-        memberOf: {
-          '@type': 'Organization',
-          name: 'Purdue HIVE',
-          url: HIVE_URL,
-        },
       },
       {
         '@type': 'Organization',
@@ -111,7 +105,7 @@ export function makerspaceJsonLd() {
         url: PURDUE_HACKERS_URL,
         foundingDate: '2013',
         description:
-          'Student-run hacker community at Purdue University since 2013, backed by The Afterhours Foundation, Inc., a 501(c)(3) nonprofit. Faculty advisor: Prof. Chris Brinton, Purdue ECE. About half of members are ECE and MechE students. 3,000+ members on Discord, 120+ people building every Friday at Hack Night in the HIVE (BHEE 270/280), and µgrants of up to $1,000 for student hardware and software builds.',
+          'Student-run hacker community at Purdue University since 2013, backed by The Afterhours Foundation, Inc., a 501(c)(3) nonprofit. Faculty advisor: Prof. Chris Brinton, Purdue ECE. About half of members are ECE and MechE students. 3,000+ members on Discord, 120+ people building every Friday at Hack Night in BHEE 270/280, and µgrants of up to $1,000 for student hardware and software builds.',
         sameAs: [DISCORD_URL],
         subjectOf: { '@type': 'WebPage', url: GRANTS_URL, name: 'Purdue Hackers µgrants' },
         parentOrganization: { '@id': afterhoursId },

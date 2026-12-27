@@ -43,7 +43,11 @@ async function loadCalendar() {
 }
 
 function eventText(value?: ParameterValue) {
-  return (typeof value === 'string' ? value : value?.val)?.trim() ?? '';
+  const label = (typeof value === 'string' ? value : value?.val)?.trim() ?? '';
+  // The shared calendar includes venue names. Give visitors the building and room.
+  return label
+    .replace(/\b(?:the\s+)?(?:Purdue\s+)?HIVE\s*\((BHEE[^)]*)\)/gi, '$1')
+    .replace(/\b(?:the\s+)?(?:Purdue\s+)?HIVE\b/gi, 'Brown Family Hall');
 }
 
 export function formatSchedule(data: CalendarResponse | undefined, now = new Date()) {
@@ -64,7 +68,7 @@ export function formatSchedule(data: CalendarResponse | undefined, now = new Dat
       date: dateLabel.format(start),
       day: weekday.format(start),
       time: timeLabel.formatRange(start, end),
-      title: eventText(summary),
+      title: eventText(summary).replace(/^(?:(?:the|Brown Family Hall) )?makerspace$/i, ''),
       location: eventText(event.location),
       description: eventText(event.description),
     }));
